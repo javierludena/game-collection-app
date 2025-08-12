@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | Game Collection</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="nav-bar">
+            <div class="nav-brand">
+                <i class="fas fa-gamepad"></i>
+                <span>Game Collection</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="/collection"><i class="fas fa-list"></i> Collection</a></li>
+                <li><a href="/add" class="active"><i class="fas fa-plus"></i> Add Item</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+
+<div class="add-item fade-in">
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">
+                <i class="fas fa-plus"></i>
+                Add New Item to Collection
+            </h2>
+            <p class="card-subtitle">Fill in the details of your new game or accessory</p>
+        </div>
+
+        <form id="addItemForm" class="add-item-form">
+            <div class="grid grid-cols-2 gap-4">
+                <!-- Left Column -->
+                <div>
+                    <!-- Title -->
+                    <div class="form-group">
+                        <label class="form-label" for="title">
+                            <i class="fas fa-gamepad"></i>
+                            Game Title *
+                        </label>
+                        <div class="autocomplete-container">
+                            <input 
+                                type="text" 
+                                id="title" 
+                                name="title" 
+                                class="form-control"
+                                placeholder="Enter game title..."
+                                required
+                                autocomplete="off"
+                            >
+                            <div id="autocompleteResults" class="autocomplete-results"></div>
+                        </div>
+                        <div class="form-help">
+                            <i class="fas fa-info-circle"></i>
+                            Start typing to see suggestions from our game catalog
+                        </div>
+                    </div>
+
+                    <!-- Platform -->
+                    <div class="form-group">
+                        <label class="form-label" for="platform">
+                            <i class="fas fa-tv"></i>
+                            Platform *
+                        </label>
+                        <select name="platform" id="platform" class="form-control form-select" required>
+                            <option value="">Select platform...</option>
+                            <% platforms.forEach(platform => { %>
+                                <option value="<%= platform.name %>"><%= platform.name %></option>
+                            <% }); %>
+                        </select>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="form-group">
+                        <label class="form-label" for="category">
+                            <i class="fas fa-tags"></i>
+                            Category *
+                        </label>
+                        <select name="category" id="category" class="form-control form-select" required>
+                            <option value="">Select category...</option>
+                            <% categories.forEach(category => { %>
+                                <option value="<%= category %>"><%= category %></option>
+                            <% }); %>
+                        </select>
+                    </div>
+
+                    <!-- Region -->
+                    <div class="form-group">
+                        <label class="form-label" for="region">
+                            <i class="fas fa-globe"></i>
+                            Region *
+                        </label>
+                        <select name="region" id="region" class="form-control form-select" required>
+                            <option value="">Select region...</option>
+                            <% regions.forEach(region => { %>
+                                <option value="<%= region %>"><%= region %></option>
+                            <% }); %>
+                        </select>
+                    </div>
+
+                    <!-- Publisher -->
+                    <div class="form-group">
+                        <label class="form-label" for="publisher">
+                            <i class="fas fa-building"></i>
+                            Publisher
+                        </label>
+                        <input 
+                            type="text" 
+                            id="publisher" 
+                            name="publisher" 
+                            class="form-control"
+                            placeholder="e.g., Nintendo, Sony, Capcom..."
+                            list="publishersList"
+                        >
+                        <datalist id="publishersList">
+                            <option value="Nintendo">
+                            <option value="Sony Computer Entertainment">
+                            <option value="Microsoft Studios">
+                            <option value="Capcom">
+                            <option value="Konami">
+                            <option value="Sega">
+                            <option value="Square Enix">
+                            <option value="Bandai Namco">
+                            <option value="Ubisoft">
+                            <option value="Electronic Arts">
+                        </datalist>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div>
+                    <!-- Developer -->
+                    <div class="form-group">
+                        <label class="form-label" for="developer">
+                            <i class="fas fa-code"></i>
+                            Developer
+                        </label>
+                        <input 
+                            type="text" 
+                            id="developer" 
+                            name="developer" 
+                            class="form-control"
+                            placeholder="e.g., Nintendo EAD, Naughty Dog..."
+                            list="developersList"
+                        >
+                        <datalist id="developersList">
+                            <option value="Nintendo EPD">
+                            <option value="Nintendo EAD">
+                            <option value="Naughty Dog">
+                            <option value="FromSoftware">
+                            <option value="Team Silent">
+                            <option value="Retro Studios">
+                            <option value="Platinum Games">
+                            <option value="Mercury Steam">
+                        </datalist>
+                    </div>
+
+                    <!-- Ownership Condition -->
+                    <div class="form-group">
+                        <label class="form-label" for="ownershipCondition">
+                            <i class="fas fa-box"></i>
+                            Condition *
+                        </label>
+                        <select name="ownershipCondition" id="ownershipCondition" class="form-control form-select" required>
+                            <option value="">Select condition...</option>
+                            <% ownershipConditions.forEach(condition => { %>
+                                <option value="<%= condition %>" <%= condition === 'CIB' ? 'selected' : '' %>>
+                                    <%= condition %>
+                                    <% if (condition === 'CIB') { %> (Complete in Box)<% } %>
+                                    <% if (condition === 'New') { %> (Sealed)<% } %>
+                                    <% if (condition === 'Loose+') { %> (with Manual)<% } %>
+                                    <% if (condition === 'M+B') { %> (Manual + Box)<% } %>
+                                </option>
+                            <% }); %>
+                        </select>
+                    </div>
+
+                    <!-- Acquisition Date -->
+                    <div class="form-group">
+                        <label class="form-label" for="acquisitionDate">
+                            <i class="fas fa-calendar"></i>
+                            Acquisition Date
+                        </label>
+                        <input 
+                            type="date" 
+                            id="acquisitionDate" 
+                            name="acquisitionDate" 
+                            class="form-control"
+                            max="<%= new Date().toISOString().split('T')[0] %>"
+                        >
+                    </div>
+
+                    <!-- Estimated Value -->
+                    <div class="form-group">
+                        <label class="form-label" for="estimatedValue">
+                            <i class="fas fa-euro-sign"></i>
+                            Estimated Value (€)
+                        </label>
+                        <div class="input-group">
+                            <span class="input-prefix">€</span>
+                            <input 
+                                type="number" 
+                                id="estimatedValue" 
+                                name="estimatedValue" 
+                                class="form-control"
+                                placeholder="25"
+                                min="0"
+                                max="9999"
+                                step="0.01"
+                            >
+                        </div>
+                        <div class="form-help">
+                            <i class="fas fa-lightbulb"></i>
+                            <span id="valueHint">Leave empty to auto-estimate from Spanish market data (Wallapop, TodoConsolas)</span>
+                        </div>
+                        <div class="form-check">
+                            <input type="checkbox" id="autoEstimate" name="autoEstimate" class="form-check-input" checked>
+                            <label for="autoEstimate" class="form-check-label">
+                                <i class="fas fa-robot"></i>
+                                Auto-estimate price using web scraping
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Release Type -->
+                    <div class="form-group">
+                        <label class="form-label" for="releaseType">
+                            <i class="fas fa-star"></i>
+                            Release Type
+                        </label>
+                        <select name="releaseType" id="releaseType" class="form-control form-select">
+                            <option value="Official" selected>Official Release</option>
+                            <option value="Limited Edition">Limited Edition</option>
+                            <option value="Collector's Edition">Collector's Edition</option>
+                            <option value="Special Edition">Special Edition</option>
+                            <option value="Platinum">Platinum/Greatest Hits</option>
+                            <option value="Demo">Demo</option>
+                            <option value="Beta">Beta/Preview</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notes (Full Width) -->
+            <div class="form-group">
+                <label class="form-label" for="notes">
+                    <i class="fas fa-sticky-note"></i>
+                    Notes
+                </label>
+                <textarea 
+                    id="notes" 
+                    name="notes" 
+                    class="form-control"
+                    rows="3"
+                    placeholder="Additional notes about this item... (condition details, special features, etc.)"
+                    maxlength="1000"
+                ></textarea>
+                <div class="form-counter">
+                    <span id="notesCounter">0</span> / 1000 characters
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <button type="button" onclick="history.back()" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-arrow-left"></i>
+                    Cancel
+                </button>
+                <button type="button" onclick="resetForm()" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-undo"></i>
+                    Reset Form
+                </button>
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fas fa-plus"></i>
+                    Add to Collection
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Quick Add Templates -->
+    <div class="card mt-5">
+        <div class="card-header">
+            <h3 class="card-title">
+                <i class="fas fa-magic"></i>
+                Quick Add Templates
+            </h3>
+            <p class="card-subtitle">Pre-fill common game details</p>
+        </div>
+        <div class="quick-templates">
+            <button onclick="fillTemplate('switch-game')" class="template-btn">
+                <i class="fab fa-nintendo-switch"></i>
+                Nintendo Switch Game
+            </button>
+            <button onclick="fillTemplate('ps1-game')" class="template-btn">
+                <i class="fas fa-gamepad"></i>
+                PlayStation 1 Game
+            </button>
+            <button onclick="fillTemplate('gamecube-game')" class="template-btn">
+                <i class="fas fa-cube"></i>
+                GameCube Game
+            </button>
+            <button onclick="fillTemplate('controller')" class="template-btn">
+                <i class="fas fa-gamepad"></i>
+                Controller
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+// Toast notification system
+function showToast(message, type = 'info', duration = 3000) {
+    // Remove existing toasts
+    const existingToasts = document.querySelectorAll('.toast');
+    existingToasts.forEach(toast => toast.remove());
+    
+    // Create toast element
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${type}`;
+    toast.innerHTML = `
+        <div class="toast-content">
+            <i class="fas ${getToastIcon(type)}"></i>
+            <span>${message}</span>
+        </div>
+        <button class="toast-close" onclick="this.parentElement.remove()">×</button>
+    `;
+    
+    // Add styles
+    toast.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--border-radius);
+        padding: 1rem;
+        box-shadow: var(--shadow-lg);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        max-width: 400px;
+        animation: slideIn 0.3s ease;
+        border-left: 4px solid ${getToastColor(type)};
+    `;
+    
+    // Add to DOM
+    document.body.appendChild(toast);
+    
+    // Auto remove
+    setTimeout(() => {
+        if (toast.parentElement) {
+            toast.style.animation = 'slideOut 0.3s ease';
+            setTimeout(() => toast.remove(), 300);
+        }
+    }, duration);
+}
+
+function getToastIcon(type) {
+    const icons = {
+        'success': 'fa-check-circle',
+        'error': 'fa-exclamation-circle', 
+        'warning': 'fa-exclamation-triangle',
+        'info': 'fa-info-circle'
+    };
+    return icons[type] || icons.info;
+}
+
+function getToastColor(type) {
+    const colors = {
+        'success': '#10b981',
+        'error': '#ef4444',
+        'warning': '#f59e0b',
+        'info': '#3b82f6'
+    };
+    return colors[type] || colors.info;
+}
+
+// Add CSS animations
+const toastStyles = document.createElement('style');
+toastStyles.textContent = `
+    @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+    }
+    .toast-close {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--text-secondary);
+        padding: 0;
+        line-height: 1;
+    }
+    .toast-close:hover {
+        color: var(--text-primary);
+    }
+`;
+document.head.appendChild(toastStyles);
+
+// API helper function
+async function apiCall(url, options = {}) {
+    const defaultOptions = {
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        ...options
+    };
+    
+    const response = await fetch(url, defaultOptions);
+    return await response.json();
+}
+
+// Form handling
+document.getElementById('addItemForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const submitBtn = this.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    
+    // Show loading state
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span class="loading"></span> Adding to collection...';
+    
+    try {
+        const formData = new FormData(this);
+        const itemData = Object.fromEntries(formData);
+        
+        // Clean up empty values
+        Object.keys(itemData).forEach(key => {
+            if (itemData[key] === '') {
+                delete itemData[key];
+            }
+        });
+        
+        const response = await apiCall('/api/collection', {
+            method: 'POST',
+            body: JSON.stringify(itemData)
+        });
+        
+        if (response.success) {
+            let message = `"${itemData.title}" added to collection successfully!`;
+            
+            if (response.priceEstimation && response.priceEstimation.estimated) {
+                const priceInfo = response.priceEstimation;
+                message += ` Price estimated: €${priceInfo.price} (${priceInfo.confidence}% confidence from ${priceInfo.sources.join(', ')})`;
+                showToast(message, 'success', 5000); // Longer duration for price info
+            } else {
+                showToast(message, 'success');
+            }
+            
+            setTimeout(() => {
+                window.location.href = '/collection';
+            }, response.priceEstimation?.estimated ? 3000 : 1500); // Wait longer if showing price info
+        }
+        
+    } catch (error) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+        showToast('Failed to add item to collection', 'error');
+    }
+});
+
+// Character counter for notes
+document.getElementById('notes').addEventListener('input', function() {
+    const counter = document.getElementById('notesCounter');
+    counter.textContent = this.value.length;
+    
+    if (this.value.length > 900) {
+        counter.style.color = 'var(--warning)';
+    } else {
+        counter.style.color = 'var(--text-muted)';
+    }
+});
+
+// Autocomplete functionality
+let autocompleteTimeout;
+let selectedAutocompleteIndex = -1;
+
+document.getElementById('title').addEventListener('input', function() {
+    const query = this.value.trim();
+    clearTimeout(autocompleteTimeout);
+    
+    if (query.length < 2) {
+        hideAutocompleteResults();
+        return;
+    }
+    
+    autocompleteTimeout = setTimeout(async () => {
+        try {
+            const platform = document.getElementById('platform').value;
+            const url = `/api/catalog/search?q=${encodeURIComponent(query)}${platform ? `&platform=${encodeURIComponent(platform)}` : ''}`;
+            const response = await fetch(url);
+            const data = await response.json();
+            
+            if (data.success && data.data.length > 0) {
+                showAutocompleteResults(data.data);
+            } else {
+                hideAutocompleteResults();
+            }
+        } catch (error) {
+            console.error('Autocomplete error:', error);
+            hideAutocompleteResults();
+        }
+    }, 300);
+});
+
+document.getElementById('title').addEventListener('keydown', function(e) {
+    const results = document.querySelectorAll('.autocomplete-item');
+    
+    if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        selectedAutocompleteIndex = Math.min(selectedAutocompleteIndex + 1, results.length - 1);
+        updateAutocompleteSelection();
+    } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        selectedAutocompleteIndex = Math.max(selectedAutocompleteIndex - 1, -1);
+        updateAutocompleteSelection();
+    } else if (e.key === 'Enter' && selectedAutocompleteIndex >= 0) {
+        e.preventDefault();
+        selectAutocompleteItem(results[selectedAutocompleteIndex]);
+    } else if (e.key === 'Escape') {
+        hideAutocompleteResults();
+    }
+});
+
+document.getElementById('title').addEventListener('blur', function() {
+    // Delay hiding to allow clicks on results
+    setTimeout(() => hideAutocompleteResults(), 150);
+});
+
+function showAutocompleteResults(games) {
+    const resultsContainer = document.getElementById('autocompleteResults');
+    selectedAutocompleteIndex = -1;
+    
+    resultsContainer.innerHTML = games.map(game => `
+        <div class="autocomplete-item" data-game='${JSON.stringify(game)}'>
+            <div class="game-title">${game.title}</div>
+            <div class="game-meta">
+                <span class="platform">${game.platform}</span>
+                ${game.publisher ? `<span class="publisher">• ${game.publisher}</span>` : ''}
+            </div>
+        </div>
+    `).join('');
+    
+    resultsContainer.style.display = 'block';
+    
+    // Add click listeners
+    resultsContainer.querySelectorAll('.autocomplete-item').forEach(item => {
+        item.addEventListener('click', () => selectAutocompleteItem(item));
+    });
+}
+
+function hideAutocompleteResults() {
+    const resultsContainer = document.getElementById('autocompleteResults');
+    resultsContainer.style.display = 'none';
+    selectedAutocompleteIndex = -1;
+}
+
+function updateAutocompleteSelection() {
+    const items = document.querySelectorAll('.autocomplete-item');
+    items.forEach((item, index) => {
+        item.classList.toggle('selected', index === selectedAutocompleteIndex);
+    });
+}
+
+function selectAutocompleteItem(item) {
+    const gameData = JSON.parse(item.getAttribute('data-game'));
+    
+    // Fill form fields with selected game data
+    document.getElementById('title').value = gameData.title;
+    if (gameData.platform) document.getElementById('platform').value = gameData.platform;
+    if (gameData.category) document.getElementById('category').value = gameData.category;
+    if (gameData.region) document.getElementById('region').value = gameData.region;
+    if (gameData.publisher) document.getElementById('publisher').value = gameData.publisher;
+    if (gameData.developer) document.getElementById('developer').value = gameData.developer;
+    
+    hideAutocompleteResults();
+    
+    // Trigger change events for form validation
+    ['platform', 'category', 'region'].forEach(id => {
+        const element = document.getElementById(id);
+        if (element) element.dispatchEvent(new Event('change'));
+    });
+    
+    showToast(`Game data filled from catalog: ${gameData.title}`, 'success');
+    
+    // Trigger value estimation
+    estimateValue();
+}
+
+// Auto-estimate value based on title and condition
+document.getElementById('title').addEventListener('blur', estimateValue);
+document.getElementById('ownershipCondition').addEventListener('change', estimateValue);
+
+function estimateValue() {
+    const title = document.getElementById('title').value;
+    const condition = document.getElementById('ownershipCondition').value;
+    const valueInput = document.getElementById('estimatedValue');
+    const valueHint = document.getElementById('valueHint');
+    
+    if (!title || !condition || valueInput.value) return;
+    
+    // Simple estimation logic (you can enhance this)
+    let estimatedValue = 25; // Default
+    
+    // Adjust based on condition
+    if (condition === 'New') estimatedValue *= 1.5;
+    else if (condition === 'CIB') estimatedValue *= 1.2;
+    else if (condition === 'Loose') estimatedValue *= 0.6;
+    
+    // Adjust based on keywords
+    const titleLower = title.toLowerCase();
+    if (titleLower.includes('limited') || titleLower.includes('collector')) estimatedValue *= 2;
+    if (titleLower.includes('final fantasy') || titleLower.includes('zelda')) estimatedValue *= 1.5;
+    if (titleLower.includes('pokemon') || titleLower.includes('mario')) estimatedValue *= 1.3;
+    if (titleLower.includes('fire emblem') || titleLower.includes('metroid')) estimatedValue *= 1.4;
+    
+    valueInput.value = Math.round(estimatedValue);
+    valueHint.innerHTML = '<i class="fas fa-magic"></i> Auto-estimated based on title and condition';
+    valueHint.style.color = 'var(--success)';
+    
+    setTimeout(() => {
+        valueHint.innerHTML = '<i class="fas fa-lightbulb"></i> We\'ll try to estimate the value based on the title and condition';
+        valueHint.style.color = '';
+    }, 3000);
+}
+
+// Quick templates
+const templates = {
+    'switch-game': {
+        platform: 'Nintendo Switch',
+        category: 'Games',
+        region: 'PAL España',
+        publisher: 'Nintendo',
+        developer: 'Nintendo EPD',
+        ownershipCondition: 'CIB',
+        releaseType: 'Official',
+        estimatedValue: '45'
+    },
+    'ps1-game': {
+        platform: 'Sony PlayStation',
+        category: 'Games',
+        region: 'PAL España',
+        publisher: 'Sony Computer Entertainment',
+        ownershipCondition: 'CIB',
+        releaseType: 'Official',
+        estimatedValue: '30'
+    },
+    'gamecube-game': {
+        platform: 'Nintendo GameCube',
+        category: 'Games',
+        region: 'PAL España',
+        publisher: 'Nintendo',
+        ownershipCondition: 'CIB',
+        releaseType: 'Official',
+        estimatedValue: '60'
+    },
+    'controller': {
+        category: 'Controllers',
+        region: 'PAL España',
+        ownershipCondition: 'Loose',
+        releaseType: 'Official',
+        estimatedValue: '25'
+    }
+};
+
+function fillTemplate(templateId) {
+    const template = templates[templateId];
+    if (!template) return;
+    
+    Object.entries(template).forEach(([key, value]) => {
+        const element = document.getElementById(key);
+        if (element) {
+            element.value = value;
+            // Trigger change event for selects
+            if (element.tagName === 'SELECT') {
+                element.dispatchEvent(new Event('change'));
+            }
+        }
+    });
+    
+    showToast(`Template "${templateId}" applied!`, 'info');
+    
+    // Focus on title field
+    document.getElementById('title').focus();
+}
+
+// Reset form
+function resetForm() {
+    if (confirm('Are you sure you want to reset the form? All data will be lost.')) {
+        document.getElementById('addItemForm').reset();
+        document.getElementById('notesCounter').textContent = '0';
+        showToast('Form reset', 'info');
+    }
+}
+
+// Form validation enhancements
+document.addEventListener('DOMContentLoaded', function() {
+    // Set today's date as default acquisition date
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('acquisitionDate').value = today;
+    
+    // Add real-time validation
+    const requiredFields = ['title', 'platform', 'category', 'region', 'ownershipCondition'];
+    
+    requiredFields.forEach(fieldId => {
+        const field = document.getElementById(fieldId);
+        field.addEventListener('blur', function() {
+            if (!this.value.trim()) {
+                this.style.borderColor = 'var(--danger)';
+                showToast(`${this.previousElementSibling.textContent.replace(' *', '')} is required`, 'warning', 2000);
+            } else {
+                this.style.borderColor = 'var(--success)';
+            }
+        });
+        
+        field.addEventListener('input', function() {
+            if (this.value.trim()) {
+                this.style.borderColor = '';
+            }
+        });
+    });
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', function(e) {
+    // Ctrl/Cmd + S to submit form
+    if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+        e.preventDefault();
+        document.getElementById('addItemForm').dispatchEvent(new Event('submit'));
+    }
+    
+    // Ctrl/Cmd + R to reset form
+    if ((e.ctrlKey || e.metaKey) && e.key === 'r') {
+        e.preventDefault();
+        resetForm();
+    }
+});
+
+// Auto-save to localStorage
+let autoSaveTimeout;
+
+function autoSave() {
+    const formData = new FormData(document.getElementById('addItemForm'));
+    const data = Object.fromEntries(formData);
+    localStorage.setItem('addItemFormData', JSON.stringify(data));
+}
+
+document.getElementById('addItemForm').addEventListener('input', function() {
+    clearTimeout(autoSaveTimeout);
+    autoSaveTimeout = setTimeout(autoSave, 1000);
+});
+
+// Restore from localStorage on page load
+window.addEventListener('load', function() {
+    const savedData = localStorage.getItem('addItemFormData');
+    if (savedData) {
+        try {
+            const data = JSON.parse(savedData);
+            Object.entries(data).forEach(([key, value]) => {
+                const element = document.getElementById(key);
+                if (element && value) {
+                    element.value = value;
+                }
+            });
+            showToast('Form data restored from previous session', 'info');
+        } catch (error) {
+            console.error('Failed to restore form data:', error);
+        }
+    }
+});
+
+// Clear saved data when form is successfully submitted
+document.getElementById('addItemForm').addEventListener('submit', function() {
+    localStorage.removeItem('addItemFormData');
+});
+</script>
+
+<style>
+/* Form-specific styles */
+.add-item-form {
+    margin-top: var(--spacing-lg);
+}
+
+.form-help {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: var(--spacing-xs);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.form-counter {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: right;
+    margin-top: var(--spacing-xs);
+}
+
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-prefix {
+    position: absolute;
+    left: var(--spacing-sm);
+    z-index: 1;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.input-group .form-control {
+    padding-left: 2rem;
+}
+
+.form-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: flex-end;
+    margin-top: var(--spacing-xl);
+    padding-top: var(--spacing-lg);
+    border-top: 2px solid var(--border-color);
+}
+
+.quick-templates {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+.template-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-lg);
+    border: 2px dashed var(--border-color);
+    border-radius: var(--border-radius);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+.template-btn:hover {
+    border-color: var(--primary);
+    background: rgba(102, 126, 234, 0.05);
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.template-btn i {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .grid-cols-2 {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .quick-templates {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .quick-templates {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Autocomplete styles */
+.autocomplete-container {
+    position: relative;
+}
+
+.autocomplete-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+}
+
+.autocomplete-item {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.autocomplete-item:last-child {
+    border-bottom: none;
+}
+
+.autocomplete-item:hover,
+.autocomplete-item.selected {
+    background: var(--bg-secondary);
+}
+
+.autocomplete-item .game-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.autocomplete-item .game-meta {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.autocomplete-item .platform {
+    background: var(--primary);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+.autocomplete-item .publisher {
+    font-style: italic;
+}
+
+/* Auto-estimate checkbox styles */
+.form-check {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    background: var(--bg-secondary);
+    border-radius: var(--border-radius-sm);
+    border-left: 3px solid var(--primary);
+}
+
+.form-check-input {
+    accent-color: var(--primary);
+    transform: scale(1.2);
+}
+
+.form-check-label {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    margin: 0;
+}
+
+.form-check-label i {
+    color: var(--primary);
+}
+
+/* Enhanced focus styles */
+.form-control:focus {
+    transform: scale(1.02);
+}
+
+/* Success border for filled required fields */
+.form-control:valid:not(:placeholder-shown) {
+    border-color: var(--success);
+}
+
+/* Loading state for submit button */
+.btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+</style>
+
+    </div>
+</body>
+</html>

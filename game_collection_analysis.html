@@ -1,0 +1,1154 @@
+        // Crear tabla de análisis por plataforma
+        function createPlatformTable() {
+            const platformStats = {};
+            
+            data.forEach(item => {
+                if (!platformStats[item.platform]) {
+                    platformStats[item.platform] = {
+                        games: 0,
+                        accessories: 0,
+                        cib: 0,
+                        total: 0
+                    };
+                }
+                
+                platformStats[item.platform].total++;
+                
+                if (item.category === 'Games') {
+                    platformStats[item.platform].games++;
+                    if (item.ownership === 'CIB' || item.ownership === 'New') {
+                        platformStats[item.platform].cib++;
+                    }
+                } else if (item.category === 'Game Accessories' || item.category === 'Controllers') {
+                    platformStats[item.platform].accessories++;
+                }
+            });
+
+            const tbody = document.getElementById('platformTableBody');
+            
+            Object.entries(platformStats)
+                .sort((a, b) => b[1].games - a[1].games)
+                .forEach(([platform, stats]) => {
+                    const cibPercentage = stats.games > 0 ? Math.round((stats.cib / stats.games) * 100) : 0;
+                    const efficiency = calculateEfficiency(stats.games, cibPercentage);
+                    const recommendation = getRecommendation(stats.games, cibPercentage, efficiency);
+                    
+                    // Calcular valor de la plataforma
+                    const platformGames = data.filter(item => item.platform === platform && item.category === 'Games');
+                    const platformValue = platformGames.reduce((total, game) => total + getGameValue(game.title, game.ownership), 0);
+                    
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td><strong>${platform.replace('Nintendo ', '').replace('Sony ', '').replace('Microsoft ', '')}</strong></td>
+                        <td>${stats.games}</td>
+                        <td>${stats.accessories}</td>
+                        <td>${cibPercentage}%</td>
+                        <td>€${platformValue.toLocaleString()}</td>
+                        <td><span class="efficiency-badge ${efficiency.class}">${efficiency.label}</span></td>
+                        <td>${recommendation}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+        }
+
+        function calculateEfficiency(games, cibPercentage) {
+            const score = (games * 0.7) + (cibPercentage * 0.3);
+            if (score >= 80) return { label: 'Alta', class: 'high-efficiency' };
+            if (score >= 50) return { label: 'Media', class: 'medium-efficiency' };
+            return { label: 'Baja', class: 'low-efficiency' };
+        }
+
+        function getRecommendation(games, cibPercentage, efficiency) {
+            if (efficiency.class === 'high-efficiency') {
+                return '🎯 Continuar coleccionando';
+            } else if (games > 15 && cibPercentage < 70) {
+                return '📦 Mejorar condición de juegos existentes';
+            } else if (games < 10) {
+                return '🚀 Expandir colección';
+            } else {
+                return '⚖️ Mantener equilibrio';
+            }
+        }<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis de Colección de Videojuegos</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 450px;
+            margin: 20px 0;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .chart-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .chart-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        th {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .recommendations {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .recommendations h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .recommendation-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .recommendation-item h3 {
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .efficiency-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .high-efficiency {
+            background: #28a745;
+            color: white;
+        }
+
+        .medium-efficiency {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .low-efficiency {
+            background: #dc3545;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .chart-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎮 Análisis de Colección de Videojuegos</h1>
+            <p>Análisis completo para optimizar tu estrategia de coleccionismo</p>
+        </div>
+
+        <!-- Estadísticas Generales -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="total-items">0</div>
+                <div class="stat-label">Total Artículos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="total-games">0</div>
+                <div class="stat-label">Juegos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="total-systems">0</div>
+                <div class="stat-label">Consolas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="total-platforms">0</div>
+                <div class="stat-label">Plataformas</div>
+            </div>
+        </div>
+
+        <!-- Valor de la Colección -->
+        <div class="section">
+            <h2>💰 Valor Estimado de la Colección</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-value">€0</div>
+                    <div class="stat-label">Valor Total Estimado</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="avg-value">€0</div>
+                    <div class="stat-label">Valor Medio por Juego</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="top-platform-value">-</div>
+                    <div class="stat-label">Plataforma Más Valiosa</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="rarest-game">-</div>
+                    <div class="stat-label">Juego Más Valioso</div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="valueChart"></canvas>
+            </div>
+        </div>
+        <div class="section">
+            <h2>📊 Distribución de la Colección</h2>
+            <div class="chart-grid">
+                <div class="chart-card">
+                    <div class="chart-title">Juegos por Plataforma</div>
+                    <canvas id="platformChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">Distribución por Tipo</div>
+                    <canvas id="typeChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Análisis por Plataforma -->
+        <div class="section">
+            <h2>🎯 Análisis Detallado por Plataforma</h2>
+            <div class="table-container">
+                <table id="platformTable">
+                    <thead>
+                        <tr>
+                            <th>Plataforma</th>
+                            <th>Juegos</th>
+                            <th>Accesorios</th>
+                            <th>% CIB</th>
+                            <th>Valor €</th>
+                            <th>Eficiencia</th>
+                            <th>Recomendación</th>
+                        </tr>
+                    </thead>
+                    <tbody id="platformTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Estado de Conservación y Timeline -->
+        <div class="section">
+            <h2>📦 Análisis Temporal y Estado</h2>
+            <div class="chart-grid">
+                <div class="chart-card">
+                    <div class="chart-title">Adquisiciones por Mes</div>
+                    <canvas id="timelineChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">Distribución Geográfica</div>
+                    <canvas id="regionChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recomendaciones -->
+        <div class="recommendations">
+            <h2>🚀 Recomendaciones Estratégicas</h2>
+            <div id="recommendationsContainer">
+                <!-- Se llenará dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Base de datos de precios del mercado español (valores aproximados en EUR)
+        const priceDatabase = {      // PlayStation 1
+            'Battle Arena Toshinden 2': { cib: 25, loose: 8 },
+            'Broken Sword II: The Smoking Mirror': { cib: 35, loose: 12 },
+            'Crash Bandicoot 3: Warped': { cib: 45, loose: 15 },
+            'Disney\'s Tarzan': { cib: 20, loose: 8 },
+            'Disney\'s Action Game: Featuring Hercules [Platinum]': { cib: 15, loose: 6 },
+            'Final Fantasy IX': { cib: 120, loose: 40 },
+            'Heart of Darkness [Platinum]': { cib: 25, loose: 10 },
+            'MediEvil 2': { cib: 80, loose: 25 },
+            'Metal Gear Solid': { cib: 85, loose: 30 },
+            'Resident Evil 2': { cib: 65, loose: 20 },
+            'Resident Evil 3: Nemesis': { cib: 70, loose: 25 },
+            'Ridge Racer Type 4': { cib: 55, loose: 18 },
+            'Tekken 3 (Platinum)': { cib: 35, loose: 12 },
+            'Tomb Raider II': { cib: 30, loose: 10 },
+
+      
+            // PlayStation 2
+            'Broken Sword: The Sleeping Dragon': { cib: 20, loose: 8 },
+            'Dirge of Cerberus: Final Fantasy VII': { cib: 45, loose: 15 },
+            'Grand Theft Auto: San Andreas': { cib: 25, loose: 10 },
+            'Kingdom Hearts': { cib: 40, loose: 15 },
+            'Metal Gear Solid 3: Snake Eater [Limited Metal Edition]': { cib: 150, loose: 50 },
+            'Odin Sphere': { cib: 85, loose: 30 },
+            'Silent Hill 2': { cib: 120, loose: 40 },
+            'Silent Hill 3': { cib: 100, loose: 35 },
+            'Time Crisis 3': { cib: 35, loose: 12 },
+            'Time Crisis II': { cib: 30, loose: 10 },
+            'Tomb Raider: The Angel of Darkness': { cib: 15, loose: 6 },
+
+            // Nintendo GameCube
+            'Donkey Konga': { cib: 30, loose: 12 },
+            'Eternal Darkness: Sanity\'s Requiem': { cib: 180, loose: 60 },
+            'F-Zero GX [Player\'s Choice]': { cib: 45, loose: 18 },
+            'Final Fantasy Crystal Chronicles': { cib: 35, loose: 15 },
+            'Fire Emblem: Path of Radiance': { cib: 350, loose: 120 },
+            'Metal Gear Solid: The Twin Snakes': { cib: 200, loose: 80 },
+            'Metroid Prime': { cib: 60, loose: 25 },
+            'Metroid Prime 2: Echoes': { cib: 65, loose: 28 },
+            'Naruto: Gekitou Ninja Taisen! 3': { cib: 40, loose: 15 },
+            'Naruto: Gekitou Ninja Taisen! 4': { cib: 45, loose: 18 },
+            'Phantasy Star Online Episode I & II': { cib: 50, loose: 20 },
+            'Phantasy Star Online Episode III: C.A.R.D. Revolution': { cib: 80, loose: 30 },
+            'Pokémon Box: Ruby & Sapphire': { cib: 400, loose: 150 },
+            'Pokémon Colosseum': { cib: 120, loose: 40 },
+            'Resident Evil': { cib: 45, loose: 18 },
+            'Resident Evil Code: Veronica X': { cib: 55, loose: 22 },
+            'SoulCalibur II': { cib: 35, loose: 15 },
+            'Star Fox Adventures': { cib: 40, loose: 16 },
+            'Star Wars Rogue Leader: Rogue Squadron II': { cib: 30, loose: 12 },
+            'Star Wars Rogue Squadron III: Rebel Strike': { cib: 35, loose: 14 },
+            'Super Mario Sunshine': { cib: 85, loose: 35 },
+            'Super Smash Bros. Melee [ELSPA Version]': { cib: 120, loose: 50 },
+            'Tales of Symphonia': { cib: 80, loose: 30 },
+            'Legend of Zelda: The Wind Waker [Limited Edition]': { cib: 180, loose: 70 },
+            'TimeSplitters 2': { cib: 40, loose: 15 },
+            'TimeSplitters: Future Perfect': { cib: 45, loose: 18 },
+
+            // Nintendo 64
+            'Extreme-G': { cib: 35, loose: 12 },
+            'GoldenEye 007': { cib: 80, loose: 25 },
+            'Jet Force Gemini': { cib: 60, loose: 20 },
+            'Mario Kart 64': { cib: 120, loose: 40 },
+            'Mission Impossible': { cib: 25, loose: 8 },
+            'Perfect Dark': { cib: 70, loose: 25 },
+            'Pilotwings 64': { cib: 45, loose: 18 },
+            'Pokémon Snap': { cib: 85, loose: 30 },
+            'Pokémon Stadium': { cib: 90, loose: 35 },
+            'Quake': { cib: 40, loose: 15 },
+            'Star Wars: Rogue Squadron': { cib: 35, loose: 12 },
+            'Super Mario 64': { cib: 90, loose: 30 },
+            'Legend of Zelda: Ocarina of Time': { cib: 150, loose: 50 },
+
+            // Nintendo Switch
+            'Bayonetta 2': { cib: 45, loose: 35 },
+            'Bayonetta 3': { cib: 50, loose: 40 },
+            'Disgaea 5 Complete': { cib: 40, loose: 30 },
+            'Disgaea 6: Defiance of Destiny [Unrelenting Edition]': { cib: 120, loose: 80 },
+            'Final Fantasy XII: The Zodiac Age': { cib: 35, loose: 25 },
+            'Just Dance 2021': { cib: 25, loose: 18 },
+            'Just Dance 2022': { cib: 30, loose: 22 },
+            'Kingdom Hearts: Melody of Memory': { cib: 40, loose: 30 },
+            'Mario + Rabbids: Kingdom Battle': { cib: 25, loose: 18 },
+            'Metroid Dread': { cib: 45, loose: 35 },
+            'Metroid Prime Remastered': { cib: 55, loose: 42 },
+            'Monster Hunter Rise': { cib: 35, loose: 25 },
+            'Pokémon Legends: Arceus': { cib: 45, loose: 35 },
+            'Pokemon Scarlet': { cib: 50, loose: 40 },
+            'Pokemon Shining Pearl': { cib: 45, loose: 35 },
+            'Pokémon: Let\'s Go, Eevee!': { cib: 40, loose: 30 },
+            'Shin Megami Tensei V': { cib: 45, loose: 35 },
+            'Super Mario 3D World + Bowser\'s Fury': { cib: 50, loose: 40 },
+            'Super Mario Bros. Wonder': { cib: 55, loose: 45 },
+            'Super Mario Odyssey': { cib: 45, loose: 35 },
+            'Super Mario Party': { cib: 45, loose: 35 },
+            'Super Monkey Ball Banana Rumble': { cib: 40, loose: 30 },
+            'Legend of Zelda: Breath of the Wild': { cib: 50, loose: 40 },
+            'Legend of Zelda: Echoes of Wisdom': { cib: 55, loose: 45 },
+            'Legend of Zelda: Link\'s Awakening': { cib: 45, loose: 35 },
+            'Legend of Zelda: Skyward Sword HD': { cib: 45, loose: 35 },
+            'Legend of Zelda: Tears of the Kingdom': { cib: 60, loose: 50 },
+            'Xenoblade Chronicles 2': { cib: 55, loose: 40 },
+            'Xenoblade Chronicles X [Definitive Edition]': { cib: 60, loose: 45 }
+        };
+
+        function getGameValue(title, ownership) {
+            const gamePrice = priceDatabase[title];
+            if (!gamePrice) return 25; // Valor por defecto
+
+            switch(ownership) {
+                case 'CIB':
+                case 'New':
+                    return gamePrice.cib;
+                case 'Loose':
+                case 'Loose+':
+                    return gamePrice.loose;
+                case 'M+B':
+                case 'Boxed':
+                    return Math.round(gamePrice.cib * 0.8);
+                default:
+                    return gamePrice.loose;
+            }
+        }
+
+        // Calcular valor de la colección
+        function calculateCollectionValue() {
+            const games = data.filter(item => item.category === 'Games');
+            let totalValue = 0;
+            let platformValues = {};
+            let mostValuableGame = { title: '', value: 0 };
+
+            games.forEach(game => {
+                const value = getGameValue(game.title, game.ownership);
+                totalValue += value;
+
+                if (!platformValues[game.platform]) {
+                    platformValues[game.platform] = 0;
+                }
+                platformValues[game.platform] += value;
+
+                if (value > mostValuableGame.value) {
+                    mostValuableGame = { title: game.title, value: value };
+                }
+            });
+
+            const avgValue = Math.round(totalValue / games.length);
+            const topPlatform = Object.entries(platformValues).reduce((a, b) => a[1] > b[1] ? a : b);
+
+            document.getElementById('total-value').textContent = `€${totalValue.toLocaleString()}`;
+            document.getElementById('avg-value').textContent = `€${avgValue}`;
+            document.getElementById('top-platform-value').textContent = topPlatform[0].replace('Nintendo ', '').replace('Sony ', '');
+            document.getElementById('rarest-game').textContent = mostValuableGame.title.split(':')[0];
+
+            return { totalValue, platformValues, games };
+        }
+
+        // Crear gráfico de valor por plataforma
+        function createValueChart() {
+            const { platformValues } = calculateCollectionValue();
+            
+            const sortedPlatforms = Object.entries(platformValues)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 8);
+
+            const ctx = document.getElementById('valueChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: sortedPlatforms.map(([platform]) => platform.replace('Nintendo ', '').replace('Sony ', '').replace('Microsoft ', '')),
+                    datasets: [{
+                        label: 'Valor de la Colección (€)',
+                        data: sortedPlatforms.map(([, value]) => value),
+                        backgroundColor: [
+                            '#667eea', '#764ba2', '#f093fb', '#f5576c',
+                            '#4facfe', '#00f2fe', '#43e97b', '#38f9d7'
+                        ],
+                        borderRadius: 8,
+                        borderSkipped: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `Valor: €${context.parsed.y.toLocaleString()}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '€' + value;
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(0,0,0,0.1)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        const collectionData = `Platform	Category	UserRecordType	Title	Country	ReleaseType	Publisher	Developer	CreatedAt	Ownership
+Sony PlayStation	Games	Owned	Battle Arena Toshinden 2	United Kingdom	Official	Sony	Takara	8 Jun 2025	CIB
+Sony PlayStation	Games	Owned	Broken Sword II: The Smoking Mirror	United Kingdom	Official	Sony Computer Entertainment Europe	Revolution Software Ltd.	8 Jun 2025	CIB
+Sony PlayStation	Games	Owned	Crash Bandicoot 3: Warped	United Kingdom	Official	Sony Computer Entertainment	Naughty Dog Software	26 Dec 2024	CIB
+Sony PlayStation	Games	Owned	Disney's Tarzan	United Kingdom	Official	Sony Computer Entertainment Europe	Eurocom Entertainment Software	29 Jul 2025	CIB
+Sony PlayStation	Games	Owned	Disney's Action Game: Featuring Hercules [Platinum]	United Kingdom	Official	Sony Computer Entertainment	Disney Interactive	7 Aug 2025	CIB
+Sony PlayStation	Games	Owned	Final Fantasy IX	United Kingdom	Official	Squaresoft	Squaresoft	5 Aug 2025	CIB
+Sony PlayStation	Games	Owned	Heart of Darkness [Platinum]	United Kingdom	Official	Infogrames	Amazing Studios	10 Aug 2025	CIB
+Sony PlayStation	Games	Owned	MediEvil 2	United Kingdom	Official	Sony Computer Entertainment Europe	Guerrilla Cambridge	8 Jun 2025	Loose
+Sony PlayStation	Games	Owned	Metal Gear Solid	United Kingdom	Official	Konami	Konami Computer Entertainment Japan	2 Aug 2025	CIB
+Sony PlayStation	Systems	Owned	Playstation System	United Kingdom	Official	Sony	Missing Field	27 Dec 2024	Loose
+Sony PlayStation	Game Accessories	Owned	PS1 Memory Card	United States of America	Official	Missing Field	Missing Field	7 Aug 2025	Loose
+Sony PlayStation	Game Accessories	Owned	PS1 Memory Card [Greyish White]	United States of America	Official	Sony	Missing Field	7 Aug 2025	Loose
+Sony PlayStation	Games	Owned	Resident Evil 2	United Kingdom	Official	Virgin Interactive Entertainment (Europe) Ltd.	Capcom	8 Jun 2025	CIB
+Sony PlayStation	Games	Owned	Resident Evil 3: Nemesis	United Kingdom	Official	Eidos Interactive	Capcom	8 Jun 2025	CIB
+Sony PlayStation	Games	Owned	Ridge Racer Type 4	United Kingdom	Official	SCEE	Namco	11 Aug 2025	CIB
+Sony PlayStation	Games	Owned	Tekken 3 (Platinum)	United Kingdom	Official	Sony Computer Entertainment Europe	Namco	26 Dec 2024	CIB
+Sony PlayStation	Games	Owned	Tomb Raider II	United Kingdom	Official	Eidos Interactive	Core Design Ltd.	8 Jun 2025	CIB
+Sony PlayStation 2	Game Accessories	Owned	8MB Memory Card	United Kingdom	Official	Missing Field	Missing Field	7 Aug 2025	Loose
+Sony PlayStation 2	Game Accessories	Owned	8MB Memory Card	United Kingdom	Official	Missing Field	Missing Field	7 Aug 2025	Loose
+Sony PlayStation 2	Games	Owned	Broken Sword: The Sleeping Dragon	United Kingdom	Official	THQ	Revolution Software Ltd.	30 May 2025	CIB
+Sony PlayStation 2	Games	Owned	Dirge of Cerberus: Final Fantasy VII	United Kingdom	Official	Square Enix	Square Enix	26 Dec 2024	CIB
+Sony PlayStation 2	Controllers	Owned	Dualshock 2 Controller [Silver]	United Kingdom	Official	Missing Field	Missing Field	27 Dec 2024	Loose
+Sony PlayStation 2	Controllers	Owned	G-con 2 [Blue]	United Kingdom	Official	Namco	Namco	27 Dec 2024	Loose
+Sony PlayStation 2	Games	Owned	Grand Theft Auto: San Andreas	United Kingdom	Official	Rockstar Games	Rockstar North	27 Dec 2024	M+B
+Sony PlayStation 2	Games	Owned	Kingdom Hearts	United Kingdom	Official	Squaresoft	Squaresoft	27 Dec 2024	M+B
+Sony PlayStation 2	Games	Owned	Metal Gear Solid 3: Snake Eater [Limited Metal Edition]	United Kingdom	Official	Konami	Konami Computer Entertainment Japan	22 May 2025	CIB
+Sony PlayStation 2	Games	Owned	Odin Sphere	United Kingdom	Official	Square Enix	Vanillaware	26 Dec 2024	CIB
+Sony PlayStation 2	Systems	Owned	Playstation 2 System	United Kingdom	Official	Sony	Sony Interactive Entertainment	7 Aug 2025	Loose
+Sony PlayStation 2	Games	Owned	Silent Hill 2	United Kingdom	Official	Konami	Team Silent	27 Dec 2024	CIB
+Sony PlayStation 2	Games	Owned	Silent Hill 3	United Kingdom	Official	Konami	Team Silent	27 Dec 2024	CIB
+Sony PlayStation 2	Games	Owned	Time Crisis 3	United Kingdom	Official	Namco	Namco	27 Dec 2024	CIB
+Sony PlayStation 2	Games	Owned	Time Crisis II	United Kingdom	Official	Namco	Namco	27 Dec 2024	CIB
+Sony PlayStation 2	Games	Owned	Tomb Raider: The Angel of Darkness	United Kingdom	Official	Eidos Interactive	Core Design Ltd.	30 May 2025	CIB
+Nintendo GameCube	Game Accessories	Owned	16MB 251 Block Memory Card	United States of America	Official	Nintendo	Missing Field	27 Dec 2024	Loose
+Nintendo GameCube	Controllers	Owned	ASCII Keyboard Controller	Japan	Official	Missing Field	Missing Field	27 Dec 2024	CIB
+Nintendo GameCube	Controllers	Owned	Black Controller	United States of America	Official	Missing Field	Missing Field	27 Dec 2024	Loose
+Nintendo GameCube	Controllers	Owned	Bongo Controller	United States of America	Official	Nintendo	Missing Field	27 Dec 2024	Loose
+Nintendo GameCube	Controllers	Owned	Bongo Controller	United States of America	Official	Nintendo	Missing Field	27 Dec 2024	Loose
+Nintendo GameCube	Games	Owned	Donkey Konga	United Kingdom	Official	Nintendo	Namco	27 Dec 2024	CIB
+Nintendo GameCube	Games	Owned	Eternal Darkness: Sanity's Requiem	United Kingdom	Official	Nintendo	Silicon Knights	27 Dec 2024	CIB
+Nintendo GameCube	Games	Owned	F-Zero GX [Player's Choice]	United Kingdom	Official	Nintendo	Missing Field	27 Dec 2024	CIB
+Nintendo GameCube	Games	Owned	Final Fantasy Crystal Chronicles	United Kingdom	Official	Nintendo	Square Enix	27 Dec 2024	CIB
+Nintendo GameCube	Games	Owned	Fire Emblem: Path of Radiance	United Kingdom	Official	Nintendo	Intelligent Systems	27 Dec 2024	CIB
+Nintendo GameCube	Game Accessories	Owned	FreeLoader	United Kingdom	Official	Datel	Missing Field	27 Dec 2024	CIB
+Nintendo GameCube	Game Accessories	Owned	Gameboy Player with Startup Disc	United Kingdom	Official	Nintendo	Nintendo	27 Dec 2024	Loose+
+Nintendo GameCube	Game Accessories	Owned	Gamecube Broadband Adapter	United States of America	Official	Missing Field	Missing Field	27 Dec 2024	Loose
+Nintendo GameCube	Game Accessories	Owned	Gamecube Memory Card	United Kingdom	Official	Nintendo	Nintendo	27 Dec 2024	Loose
+Nintendo GameCube	Game Accessories	Owned	Gamecube Microphone	United States of America	Official	Missing Field	Missing Field	27 Dec 2024	Loose
+Nintendo GameCube	Game Accessories	Owned	Gamecube to Gameboy Advanced Link Cable	United States of America	Official	Nintendo	Missing Field	28 Dec 2024	Loose
+Nintendo GameCube	Game Accessories	Owned	Gamecube to Gameboy Advanced Link Cable	United States of America	Official	Nintendo	Missing Field	28 Dec 2024	Loose
+Nintendo GameCube	Systems	Owned	Indigo Gamecube Console	United Kingdom	Official	Nintendo	Missing Field	27 Dec 2024	Loose
+Nintendo GameCube	Games	Owned	Metal Gear Solid: The Twin Snakes	United Kingdom	Official	Konami Digital Entertainment, Inc.	Konami Computer Entertainment Japan	27 Dec 2024	CIB
+Nintendo GameCube	Games	Owned	Metroid Prime	United Kingdom	Official	Nintendo	Retro Studios	27 Dec 2024	CIB
+Nintendo GameCube	Games	Owned	Metroid Prime 2: Echoes	United Kingdom	Official	Nintendo	Retro Studios	27 Dec 2024	CIB
+Nintendo GameCube	Games	Owned	Naruto: Gekitou Ninja Taisen! 3	Japan	Official	Tomy	8ing/Raizing	26 Dec 2024	CIB
+Nintendo GameCube	Games	Owned	Naruto: Gekitou Ninja Taisen! 4	Japan	Official	Tomy	8ing/Raizing	26 Dec 2024	CIB
+Nintendo GameCube	Games	Owned	Phantasy Star Online Episode I & II	United Kingdom	Official	Sega	Sonic Team	27 Dec 2024	CIB
+Nintendo GameCube	Games	Owned	Phantasy Star Online Episode III: C.A.R.D. Revolution	United Kingdom	Official	Sega	Sonic Team	27 Dec 2024	CIB
+Nintendo GameCube	Games	Owned	Pokémon Box: Ruby & Sapphire	United Kingdom	Official	Nintendo	Nintendo	27 Dec 2024	CIB
+Nintendo GameCube	Games	Owned	Pokémon Colosseum	United Kingdom	Official	Nintendo	Genius Sonority Inc.	27 Dec 2024	CIB
+Nintendo GameCube	Games	Owned	Resident Evil	United Kingdom	Official	Capcom	Capcom	27 Dec 2024	CIB
+Nintendo GameCube	Games	Owned	Resident Evil Code: Veronica X	United Kingdom	Official	Capcom	Capcom Production Studio 4	27 Dec 2024	CIB
+Nintendo GameCube	Games	Owned	SoulCalibur II	United Kingdom	Official	Namco	Project Soul	27 Dec 2024	CIB
+Nintendo GameCube	Games	Owned	Star Fox Adventures	United Kingdom	Official	Nintendo	Rare, Ltd.	13 Jun 2025	CIB
+Nintendo GameCube	Games	Owned	Star Wars Rogue Leader: Rogue Squadron II	United Kingdom	Official	LucasArts Entertainment Company LLC	Factor 5 GmbH	27 Dec 2024	CIB
+Nintendo GameCube	Games	Owned	Star Wars Rogue Squadron III: Rebel Strike	United Kingdom	Official	Activision	Factor 5 GmbH	27 Dec 2024	CIB
+Nintendo GameCube	Games	Owned	Super Mario Sunshine	United Kingdom	Official	Nintendo	Nintendo EAD	27 Dec 2024	CIB
+Nintendo GameCube	Games	Owned	Super Smash Bros. Melee [ELSPA Version]	United Kingdom	Official	Nintendo	HAL Laboratory	27 Dec 2024	CIB
+Nintendo GameCube	Games	Owned	Tales of Symphonia	United Kingdom	Official	Namco	Namco Tales Studio	27 Dec 2024	CIB
+Nintendo GameCube	Games	Owned	Legend of Zelda: The Wind Waker [Limited Edition]	United Kingdom	Official	Nintendo	Nintendo EAD	27 Dec 2024	CIB
+Nintendo GameCube	Games	Owned	TimeSplitters 2	United Kingdom	Official	Eidos Interactive	Free Radical Design	27 Dec 2024	CIB
+Nintendo GameCube	Games	Owned	TimeSplitters: Future Perfect	United Kingdom	Official	EA Games	Free Radical Design	27 Dec 2024	CIB
+Nintendo GameCube	Controllers	Owned	White Gamecube Controller	United States of America	Official	Nintendo	Missing Field	27 Dec 2024	CIB
+Nintendo GameCube	Game Accessories	Owned	WiSD SD Memory Card Adapter	United States of America	Official	Missing Field	Missing Field	27 Dec 2024	Loose
+Microsoft Xbox 360	Games	Owned	Aliens vs Predator [Survivor Edition]	United Kingdom	Official	Sega	Rebellion	27 Dec 2024	CIB
+Microsoft Xbox 360	Games	Owned	Assassin's Creed	United Kingdom	Official	Ubisoft	Ubisoft Montreal	27 Dec 2024	CIB
+Microsoft Xbox 360	Games	Owned	Batman: Arkham City	United Kingdom	Official	WB Games	Rocksteady Studios Ltd	27 Dec 2024	CIB
+Microsoft Xbox 360	Games	Owned	Bayonetta	United Kingdom	Official	Sega	PlatinumGames	27 Dec 2024	CIB
+Microsoft Xbox 360	Games	Owned	Call of Duty: World at War	United Kingdom	Official	Activision	Treyarch	27 Dec 2024	CIB
+Microsoft Xbox 360	Games	Owned	Dante's Inferno [Death Edition]	United Kingdom	Official	Electronic Arts	Visceral Games	27 Dec 2024	CIB
+Microsoft Xbox 360	Games	Owned	Final Fantasy XIII	United Kingdom	Official	Square Enix	Square Enix	27 Dec 2024	CIB
+Microsoft Xbox 360	Games	Owned	Gears of War	United Kingdom	Official	Microsoft Studios	Epic Games	27 Dec 2024	CIB
+Microsoft Xbox 360	Games	Owned	Gears of War 2	United Kingdom	Official	Microsoft Studios	Epic Games, Inc	27 Dec 2024	CIB
+Microsoft Xbox 360	Games	Owned	Gears of War 3	United Kingdom	Official	Microsoft Studios	Epic Games	27 Dec 2024	CIB
+Microsoft Xbox 360	Games	Owned	Ghostbusters: The Video Game	United States of America	Official	Atari SA	Terminal Reality, Inc.	27 Dec 2024	CIB
+Microsoft Xbox 360	Games	Owned	Guitar Hero III: Legends of Rock	United States of America	Official	Activision	Neversoft Entertainment	27 Dec 2024	CIB
+Microsoft Xbox 360	Games	Owned	Halo 3	United Kingdom	Official	Microsoft Studios	Bungie	27 Dec 2024	CIB
+Microsoft Xbox 360	Games	Owned	Halo 3: ODST	United Kingdom	Official	Microsoft Studios	Bungie	27 Dec 2024	CIB
+Microsoft Xbox 360	Games	Owned	Kameo: Elements of Power [Classics]	United Kingdom	Official	Microsoft Studios	Microsoft Studios	27 Dec 2024	CIB
+Microsoft Xbox 360	Games	Owned	Lost Planet 2	United Kingdom	Official	Capcom	Capcom	27 Dec 2024	CIB
+Microsoft Xbox 360	Games	Owned	Lost Planet: Extreme Condition	United Kingdom	Official	Capcom	Capcom	27 Dec 2024	CIB
+Microsoft Xbox 360	Games	Owned	Perfect Dark Zero	United Kingdom	Official	Microsoft Studios	Rare, Ltd.	27 Dec 2024	CIB
+Microsoft Xbox 360	Games	Owned	Phantasy Star Universe	United Kingdom	Official	Sega	Sonic Team	27 Dec 2024	CIB
+Microsoft Xbox 360	Games	Owned	Resident Evil 5	United Kingdom	Official	Capcom	Capcom	27 Dec 2024	CIB
+Microsoft Xbox 360	Games	Owned	Tales of Vesperia	United Kingdom	Official	Bandai Namco Entertainment	Namco Tales Studio	27 Dec 2024	CIB
+Microsoft Xbox 360	Games	Owned	Beatles: Rock Band	United Kingdom	Official	MTV Games	Harmonix Music Systems	27 Dec 2024	CIB
+Microsoft Xbox 360	Games	Owned	WarTech: Senko no Ronde	United Kingdom	Official	Ubisoft	G.rev	27 Dec 2024	CIB
+Microsoft Xbox 360	Systems	Owned	Xbox 360 Elite Resident Evil 5 Version	United States of America	Official	Capcom	Capcom	27 Dec 2024	Loose
+Microsoft Xbox 360	Systems	Owned	Xbox 360 System 20GB	United States of America	Official	Missing Field	Missing Field	27 Dec 2024	Loose
+Microsoft Xbox 360	Games	Owned	You're in the Movies	United Kingdom	Official	Codemasters	Zoe Mode	27 Dec 2024	CIB
+Nintendo 64	Game Accessories	Owned	Expansion Pak	United States of America	Official	Nintendo	Missing Field	27 Dec 2024	Loose
+Nintendo 64	Games	Owned	Extreme-G	United Kingdom	Official	Acclaim Entertainment, Inc.	Probe Entertainment	27 Dec 2024	Loose
+Nintendo 64	Game Accessories	Owned	Gameboy Transfer Pak	United States of America	Official	Nintendo	Nintendo	27 Dec 2024	Loose
+Nintendo 64	Games	Owned	GoldenEye 007	United Kingdom	Official	Nintendo	Rare, Ltd.	27 Dec 2024	Loose+
+Nintendo 64	Games	Owned	Jet Force Gemini	United Kingdom	Official	Rare, Ltd.	Rare, Ltd.	27 Dec 2024	Loose+
+Nintendo 64	Games	Owned	Mario Kart 64	United Kingdom	Official	Nintendo	Nintendo	27 Dec 2024	Loose+
+Nintendo 64	Games	Owned	Mission Impossible	United Kingdom	Official	Ocean	Infogrames	27 Dec 2024	Loose
+Nintendo 64	Game Accessories	Owned	N64 Controller Pak	United States of America	Official	Nintendo	Nintendo	27 Dec 2024	Loose
+Nintendo 64	Game Accessories	Owned	Nintendo 64 Controller [Gray]	United Kingdom	Official	Missing Field	Missing Field	27 Dec 2024	Loose
+Nintendo 64	Game Accessories	Owned	Nintendo 64 Controller [Yellow]	United Kingdom	Official	Missing Field	Missing Field	29 Dec 2024	Loose
+Nintendo 64	Systems	Owned	Nintendo 64 System	United Kingdom	Official	Nintendo	Missing Field	27 Dec 2024	Loose
+Nintendo 64	Games	Owned	Perfect Dark	United Kingdom	Official	Rare, Ltd.	Rare, Ltd.	27 Dec 2024	Loose
+Nintendo 64	Games	Owned	Pilotwings 64	United Kingdom	Official	Nintendo	Nintendo EAD, Nintendo R&D3	27 Dec 2024	Loose
+Nintendo 64	Games	Owned	Pokémon Snap	United Kingdom	Official	Nintendo	HAL Laboratory	27 Dec 2024	Loose
+Nintendo 64	Games	Owned	Pokémon Stadium	United Kingdom	Official	Nintendo	Nintendo EAD	27 Dec 2024	Loose
+Nintendo 64	Games	Owned	Quake	United Kingdom	Official	Midway Games	id Software	27 Dec 2024	Loose
+Nintendo 64	Game Accessories	Owned	Red Controller	United Kingdom	Official	Missing Field	Missing Field	27 Dec 2024	Loose
+Nintendo 64	Game Accessories	Owned	Rumble Pak	United States of America	Official	Nintendo	Missing Field	27 Dec 2024	Loose
+Nintendo 64	Games	Owned	Star Wars: Rogue Squadron	United Kingdom	Official	Nintendo	Factor 5 GmbH, Lucas Arts	27 Dec 2024	Loose
+Nintendo 64	Games	Owned	Super Mario 64	United Kingdom	Official	Nintendo	Nintendo EAD	27 Dec 2024	Loose+
+Nintendo 64	Games	Owned	Legend of Zelda: Ocarina of Time	United Kingdom	Official	Nintendo	Nintendo EAD	27 Dec 2024	Loose+
+Nintendo Switch	Games	Owned	Bayonetta 2	United Kingdom	Official	Nintendo	PlatinumGames	27 Dec 2024	CIB
+Nintendo Switch	Games	Owned	Bayonetta 3	United Kingdom	Official	Nintendo	PlatinumGames	27 Dec 2024	CIB
+Nintendo Switch	Games	Owned	Disgaea 5 Complete	United Kingdom	Official	NIS America	Nippon Ichi Software Inc.	27 Dec 2024	CIB
+Nintendo Switch	Games	Owned	Disgaea 6: Defiance of Destiny [Unrelenting Edition]	United Kingdom	Official	NIS America	Nippon Ichi Software Inc.	27 Dec 2024	CIB
+Nintendo Switch	Games	Owned	Final Fantasy XII: The Zodiac Age	United Kingdom	Official	Square Enix	Square Enix	27 Dec 2024	CIB
+Nintendo Switch	Games	Owned	Just Dance 2021	United Kingdom	Official	Ubisoft	Ubisoft Paris	27 Dec 2024	CIB
+Nintendo Switch	Games	Owned	Just Dance 2022	United Kingdom	Official	Ubisoft	Ubisoft	27 Dec 2024	CIB
+Nintendo Switch	Games	Owned	Kingdom Hearts: Melody of Memory	United Kingdom	Official	Square Enix	Square Enix	27 Dec 2024	New
+Nintendo Switch	Games	Owned	Mario + Rabbids: Kingdom Battle	United Kingdom	Official	Nintendo	Ubisoft Toronto	27 Dec 2024	New
+Nintendo Switch	Games	Owned	Metroid Dread 	United Kingdom	Official	Nintendo	Mercury Steam Entertainment S.L.	27 Dec 2024	CIB
+Nintendo Switch	Games	Owned	Metroid Prime Remastered	United Kingdom	Official	Nintendo	Iron Galaxy Studios, Retro Studios	27 Dec 2024	CIB
+Nintendo Switch	Games	Owned	Monster Hunter Rise	United Kingdom	Official	Capcom	Capcom	27 Dec 2024	CIB
+Nintendo Switch	Controllers	Owned	Nintendo 64 Controller	United Kingdom	Official	Nintendo	Nintendo	27 Dec 2024	Loose
+Nintendo Switch	Game Accessories	Owned	Nintendo Switch SNES Controller	United Kingdom	Official	Nintendo	Nintendo	27 Dec 2024	Loose
+Nintendo Switch	Games	Owned	Pokémon Legends: Arceus	United Kingdom	Official	Nintendo	Game Freak	27 Dec 2024	CIB
+Nintendo Switch	Games	Owned	Pokemon Scarlet	United Kingdom	Official	Nintendo, The Pokemon Company	Game Freak	27 Dec 2024	CIB
+Nintendo Switch	Games	Owned	Pokemon Shining Pearl	United Kingdom	Official	Nintendo, The Pokemon Company	ILCA	27 Dec 2024	CIB
+Nintendo Switch	Games	Owned	Pokémon: Let's Go, Eevee!	United Kingdom	Official	Nintendo	Game Freak	27 Dec 2024	CIB
+Nintendo Switch	Games	Owned	Shin Megami Tensei V	United Kingdom	Official	Sega	Atlus	27 Dec 2024	CIB
+Nintendo Switch	Games	Owned	Super Mario 3D World + Bowser's Fury	United Kingdom	Official	Nintendo	Nintendo EAD Tokyo	27 Dec 2024	CIB
+Nintendo Switch	Games	Owned	Super Mario Bros. Wonder	United Kingdom	Official	Nintendo	Nintendo EPD	27 Dec 2024	CIB
+Nintendo Switch	Games	Owned	Super Mario Odyssey	United Kingdom	Official	Nintendo	Nintendo EAD	27 Dec 2024	CIB
+Nintendo Switch	Games	Owned	Super Mario Party	United Kingdom	Official	Nintendo	NDCube	27 Dec 2024	CIB
+Nintendo Switch	Games	Owned	Super Monkey Ball Banana Rumble	United Kingdom	Official	Sega	Sega	10 Apr 2025	CIB
+Nintendo Switch	Games	Owned	Legend of Zelda: Breath of the Wild	United Kingdom	Official	Nintendo	Nintendo EPD	27 Dec 2024	CIB
+Nintendo Switch	Games	Owned	Legend of Zelda: Echoes of Wisdom	United Kingdom	Official	Nintendo	Nintendo	10 Apr 2025	CIB
+Nintendo Switch	Games	Owned	Legend of Zelda: Link's Awakening	United Kingdom	Official	Nintendo	Grezzo	29 Jul 2025	CIB
+Nintendo Switch	Games	Owned	Legend of Zelda: Skyward Sword HD	United Kingdom	Official	Nintendo	Tantalus	27 Dec 2024	CIB
+Nintendo Switch	Games	Owned	Legend of Zelda: Tears of the Kingdom	United Kingdom	Official	Nintendo	Nintendo EPD	27 Dec 2024	CIB
+Nintendo Switch	Games	Owned	Xenoblade Chronicles 2	United Kingdom	Official	Nintendo	Monolith Software, Inc.	27 Dec 2024	CIB
+Nintendo Switch	Games	Owned	Xenoblade Chronicles X [Definitive Edition]	United Kingdom	Official	Nintendo	Monolith Soft	10 Apr 2025	New
+Nintendo 3DS	Games	Owned	Fire Emblem Fates: Conquest	United States of America	Official	Nintendo	Intelligent Systems Co., Ltd.	27 Dec 2024	CIB
+Nintendo 3DS	Games	Owned	Fire Emblem: Awakening	United Kingdom	Official	Nintendo	Intelligent Systems	27 Dec 2024	CIB
+Nintendo 3DS	Games	Owned	Metroid: Samus Returns	United Kingdom	Official	Nintendo	Mercury Steam Entertainment S.L.	27 Dec 2024	CIB
+Nintendo 3DS	Games	Owned	Monster Hunter 4 Ultimate	United Kingdom	Official	Nintendo	Capcom	27 Dec 2024	CIB
+Nintendo 3DS	Systems	Owned	Nintendo 3DS console [Cosmo Black]	United Kingdom	Official	Missing Field	Missing Field	27 Dec 2024	Loose
+Nintendo 3DS	Games	Owned	Pocket Monster: Moon [Steelbook Edition]	Japan	Official	The Pokemon Company	Game Freak	27 Dec 2024	CIB
+Nintendo 3DS	Games	Owned	Pokémon Moon	United Kingdom	Official	Nintendo	Game Freak	27 Dec 2024	CIB
+Nintendo 3DS	Games	Owned	Pokémon Omega Ruby	United Kingdom	Official	Nintendo, The Pokemon Company	Game Freak	27 Dec 2024	CIB
+Nintendo 3DS	Games	Owned	Pokemon Ultra Sun	United Kingdom	Official	Nintendo	Game Freak	27 Dec 2024	CIB
+Nintendo 3DS	Games	Owned	Pokemon Y	United Kingdom	Official	Nintendo	Game Freak	27 Dec 2024	CIB
+Nintendo 3DS	Games	Owned	Professor Layton and the Miracle Mask	United States of America	Official	Nintendo	Level-5	27 Dec 2024	CIB
+Nintendo 3DS	Games	Owned	Rhythm Thief & the Emperor's Treasure	United Kingdom	Official	Sega	Sega	27 Dec 2024	CIB
+Nintendo 3DS	Games	Owned	Super Smash Bros. for Nintendo 3DS	United Kingdom	Official	Nintendo	Bandai Namco Entertainment	27 Dec 2024	CIB
+Nintendo 3DS	Games	Owned	Legend of Zelda: Majora's Mask 3D	United Kingdom	Official	Nintendo	Grezzo	27 Dec 2024	CIB
+Nintendo 3DS	Games	Owned	Legend of Zelda: Ocarina of Time 3D	United Kingdom	Official	Nintendo	Grezzo	27 Dec 2024	CIB
+Nintendo 3DS	Games	Owned	Legend of Zelda: Tri Force Heroes	United Kingdom	Official	Nintendo	Grezzo, Nintendo EPD	27 Dec 2024	CIB
+Nintendo DS	Games	Owned	Animal Crossing: Wild World	United Kingdom	Official	Nintendo	Nintendo EAD	27 Dec 2024	CIB
+Nintendo DS	Games	Owned	Apollo Justice: Ace Attorney	United Kingdom	Official	Capcom	Capcom	27 Dec 2024	CIB
+Nintendo DS	Systems	Owned	Black Nintendo DS Lite	United Kingdom	Official	Missing Field	Missing Field	27 Dec 2024	Loose
+Nintendo DS	Games	Owned	Bleach: The Blade of Fate	United States of America	Official	Sega	Treasure	27 Dec 2024	CIB
+Nintendo DS	Games	Owned	Bomberman	United Kingdom	Official	Ubisoft	Racjin Co., Ltd.	27 Dec 2024	CIB
+Nintendo DS	Games	Owned	Castlevania: Dawn of Sorrow	United Kingdom	Official	Konami	Konami	27 Dec 2024	CIB
+Nintendo DS	Games	Owned	Final Fantasy III	United Kingdom	Official	Square Enix	Matrix Software	5 May 2025	CIB
+Nintendo DS	Games	Owned	Final Fantasy Tactics A2: Grimoire of the Rift	United Kingdom	Official	Square Enix	Square Enix	27 Dec 2024	CIB
+Nintendo DS	Games	Owned	Final Fantasy XII: Revenant Wings	United Kingdom	Official	Square Enix	Think & Feel Inc.	5 May 2025	CIB
+Nintendo DS	Games	Owned	Golden Sun: Dark Dawn	United Kingdom	Official	Nintendo	Camelot Software Planning	27 Dec 2024	CIB
+Nintendo DS	Games	Owned	Jump Super Stars	Japan	Official	Nintendo	Ganbarion	27 Dec 2024	CIB
+Nintendo DS	Games	Owned	Mario Kart DS	United Kingdom	Official	Nintendo	Nintendo EAD	27 Dec 2024	CIB
+Nintendo DS	Games	Owned	Nintendogs: Dachshund & Friends	United Kingdom	Official	Nintendo	Nintendo	27 Dec 2024	CIB
+Nintendo DS	Games	Owned	Nintendogs: Lab & Friends	United Kingdom	Official	Nintendo	Nintendo EAD Group No. 1	27 Dec 2024	CIB
+Nintendo DS	Systems	Owned	Platinum Nintendo DS System	United Kingdom	Official	Nintendo	Missing Field	27 Dec 2024	Loose
+Nintendo DS	Games	Owned	Pokemon HeartGold Version [Pokewalker Bundle]	United Kingdom	Official	Nintendo	Game Freak	27 Dec 2024	CIB
+Nintendo DS	Games	Owned	Pokémon Pearl Version	United Kingdom	Official	Nintendo	Game Freak	31 Dec 2024	Loose+
+Nintendo DS	Games	Owned	Pokémon Platinum Version	United Kingdom	Official	Nintendo, The Pokemon Company	Game Freak	27 Dec 2024	CIB
+Nintendo DS	Games	Owned	Pokémon White Version	United Kingdom	Official	Nintendo	Game Freak	27 Dec 2024	CIB
+Nintendo DS	Games	Owned	Super Mario 64 DS	United States of America	Official	Nintendo of America, Inc.	Nintendo EAD	27 Dec 2024	CIB
+Nintendo DS	Games	Owned	Tetris DS	United Kingdom	Official	Nintendo	Nintendo SPD Group No.1	2 Aug 2025	CIB
+Nintendo DS	Games	Owned	WarioWare: Touched!	United Kingdom	Official	Nintendo	Intelligent Systems	27 Dec 2024	CIB
+Nintendo Game Boy Advance	Games	Owned	Final Fantasy Tactics Advance	United Kingdom	Official	Nintendo	Square Enix	27 Dec 2024	Loose
+Nintendo Game Boy Advance	Systems	Owned	Game Boy Advance [Purple]	United Kingdom	Official	Nintendo	Missing Field	27 Dec 2024	Loose
+Nintendo Game Boy Advance	Systems	Owned	Game Boy Advance SP [Silver]	United Kingdom	Official	Nintendo	Nintendo	27 Dec 2024	Loose
+Nintendo Game Boy Advance	Games	Owned	Golden Sun	United Kingdom	Official	Nintendo	Camelot Software Planning	27 Dec 2024	Loose
+Nintendo Game Boy Advance	Games	Owned	Golden Sun: The Lost Age	United Kingdom	Official	Nintendo	Camelot Software Planning	27 Dec 2024	Loose
+Nintendo Game Boy Advance	Games	Owned	Harry Potter and The Philosopher's Stone	United Kingdom	Official	EA Games	EA	27 Dec 2024	Loose
+Nintendo Game Boy Advance	Games	Owned	Mario Golf: Advance Tour	United Kingdom	Official	Nintendo	Camelot Software Planning	27 Dec 2024	Boxed
+Nintendo Game Boy Advance	Games	Owned	Mario Kart: Super Circuit	United Kingdom	Official	Nintendo	Intelligent Systems	27 Dec 2024	Loose
+Nintendo Game Boy Advance	Games	Owned	Pokémon Ruby Version	United Kingdom	Official	Nintendo	Game Freak	31 Dec 2024	Loose
+Nintendo Game Boy Advance	Games	Owned	Super Mario Advance	United Kingdom	Official	Nintendo	Nintendo	27 Dec 2024	Loose
+Nintendo Game Boy Advance	Games	Owned	Wario Land 4	United Kingdom	Official	Nintendo	Nintendo	27 Dec 2024	Loose
+Nintendo Game Boy	Games	Owned	Darkwing Duck	United Kingdom	Official	Capcom	Capcom	29 Jul 2025	Loose
+Nintendo Game Boy	Systems	Owned	Game Boy	United Kingdom	Official	Nintendo	Missing Field	29 Jul 2025	Loose
+Nintendo Game Boy	Games	Owned	Pokémon Red Version	United Kingdom	Official	Nintendo	Game Freak	27 Dec 2024	Loose
+Nintendo Game Boy	Games	Owned	Tetris	United Kingdom	Official	Nintendo	Bullet-Proof Software, Inc.	29 Jul 2025	Loose
+Nintendo Game Boy	Games	Owned	Wario Land Super Mario Land 3	United Kingdom	Official	Nintendo	Nintendo	29 Jul 2025	Loose
+Nintendo Game Boy Color	Games	Owned	Mario Tennis	United Kingdom	Official	Nintendo	Camelot Software Planning	27 Dec 2024	Loose
+Nintendo Game Boy Color	Games	Owned	Metal Gear Solid	United Kingdom	Official	Konami	Konami Computer Entertainment Japan	29 Jul 2025	Loose
+Nintendo Game Boy Color	Games	Owned	Pokémon Crystal Version	United Kingdom	Official	Nintendo	Game Freak	29 Jul 2025	Loose
+Nintendo Game Boy Color	Games	Owned	Pokémon Pinball	United Kingdom	Official	Nintendo	Jupiter Corporation	27 Dec 2024	Loose
+Nintendo Game Boy Color	Games	Owned	Pokémon Silver Version	United Kingdom	Official	Nintendo	Game Freak	27 Dec 2024	Loose
+Nintendo Wii	Games	Owned	Metroid Prime 3: Corruption	United Kingdom	Official	Nintendo	Retro Studios	27 Dec 2024	CIB
+Nintendo Wii	Games	Owned	Metroid: Other M	United Kingdom	Official	Nintendo	Team Ninja	27 Dec 2024	CIB
+Nintendo Wii	Game Accessories	Owned	Official Wii Component Video Cable	United States of America	Official	Nintendo	Missing Field	28 Dec 2024	Loose
+Nintendo Wii	Games	Owned	Pokemon Battle Revolution	United Kingdom	Official	Nintendo	Genius Sonority Inc.	27 Dec 2024	CIB
+Nintendo Wii	Games	Owned	Resident Evil The Umbrella Chronicles	United Kingdom	Official	Capcom	Capcom	27 Dec 2024	CIB
+Nintendo Wii	Games	Owned	Resident Evil: The Darkside Chronicles	United Kingdom	Official	Capcom	Capcom	30 May 2025	CIB
+Nintendo Wii	Games	Owned	Super Mario Galaxy	United Kingdom	Official	Nintendo	Nintendo EAD Tokyo	27 Dec 2024	CIB
+Nintendo Wii	Games	Owned	Super Smash Bros. Brawl	United Kingdom	Official	Nintendo	Game Arts	27 Dec 2024	CIB
+Nintendo Wii	Games	Owned	Legend of Zelda: Twilight Princess	United Kingdom	Official	Nintendo	Nintendo EAD	27 Dec 2024	CIB
+Nintendo Wii	Systems	Owned	White Nintendo Wii System	United States of America	Official	Nintendo	Nintendo	27 Dec 2024	Loose
+Nintendo Wii	Games	Owned	Wii Play	United Kingdom	Official	Nintendo	Nintendo	27 Dec 2024	CIB
+Nintendo Wii	Games	Owned	Wii Sports	United Kingdom	Official	Nintendo	Nintendo	27 Dec 2024	CIB
+Nintendo Wii	Games	Owned	Xenoblade Chronicles - Collector's Edition	United Kingdom	Official	Nintendo	Nintendo	27 Dec 2024	CIB
+Sony PSP	Games	Owned	Disgaea 2: Dark Hero Days	United Kingdom	Official	NIS America	Nippon Ichi Software Inc.	7 Aug 2025	CIB
+Sony PSP	Games	Owned	Disgaea: Afternoon of Darkness	United Kingdom	Official	Koei	Nippon Ichi Software Inc.	27 Dec 2024	CIB
+Sony PSP	Systems	Owned	Sony PSP-1000 [Black]	United Kingdom	Official	Sony	Sony	27 Dec 2024	Loose
+PC	Games	Owned	Dark Souls [Prepare to Die Edition]	United Kingdom	Official	Bandai Namco Entertainment	FromSoftware, Inc.	28 Dec 2024	CIB
+PC	Games	Owned	Diablo (Best Seller Series)	United Kingdom	Official	Blizzard Entertainment	Blizzard Entertainment	28 Dec 2024	CIB
+PC	Games	Owned	Diablo III	United Kingdom	Official	Blizzard Entertainment	Blizzard Entertainment	28 Dec 2024	CIB
+PC	Games	Owned	Diablo III: Reaper of Souls	United States of America	Official	Blizzard Entertainment	Blizzard Entertainment	28 Dec 2024	CIB
+PC	Games	Owned	Fallout New Vegas [Ultimate Edition]	United Kingdom	Official	Bethesda Softworks	Obsidian Entertainment	28 Dec 2024	CIB
+PC	Games	Owned	Hollywood Monsters 2		Official	Missing Field	Missing Field	28 Dec 2024	CIB
+PC	Games	Owned	Sacred 2: Fallen Angel	United States of America	Official	CDV Software Entertainment USA, Inc.	ASCARON Entertainment GmbH	28 Dec 2024	New
+PC	Games	Owned	Star Wars: Battlefront	United States of America	Official	EA Games	DiCE	28 Dec 2024	CIB
+PC	Systems	Owned	Steam Deck [64 GB]	United States of America	Official	Steam	Missing Field	10 Apr 2025	Boxed
+Nintendo Switch 2	Games	Owned	Bravely Default Flying Fairy HD Remaster	United Kingdom	Official	Missing Field	Missing Field	7 Aug 2025	CIB
+Nintendo Switch 2	Systems	Owned	Nintendo Switch 2	United Kingdom	Official	Nintendo	Nintendo	14 Jul 2025	CIB
+Nintendo Switch 2	Controllers	Owned	Nintendo Switch 2 GameCube Controller	United Kingdom	Official	Nintendo	Nintendo	7 Aug 2025	CIB`;
+
+        // Procesar datos
+        function processData() {
+            const lines = collectionData.trim().split('\n');
+            const data = [];
+            
+            for (let i = 1; i < lines.length; i++) {
+                const columns = lines[i].split('\t');
+                if (columns.length >= 10) {
+                    // Convertir United Kingdom a PAL España
+                    const country = columns[4] === 'United Kingdom' ? 'PAL España' : 
+                                  columns[4] === 'United States of America' ? 'NTSC USA' : 
+                                  columns[4] === 'Japan' ? 'NTSC-J' : columns[4];
+                    
+                    data.push({
+                        platform: columns[0],
+                        category: columns[1],
+                        type: columns[2],
+                        title: columns[3],
+                        country: country,
+                        publisher: columns[5],
+                        developer: columns[6],
+                        date: columns[7],
+                        ownership: columns[8]
+                    });
+                }
+            }
+            return data;
+        }
+
+        const data = processData();
+
+        // Calcular estadísticas
+        function calculateStats() {
+            const totalItems = data.length;
+            const games = data.filter(item => item.category === 'Games').length;
+            const systems = data.filter(item => item.category === 'Systems').length;
+            const platforms = [...new Set(data.map(item => item.platform))].length;
+
+            document.getElementById('total-items').textContent = totalItems;
+            document.getElementById('total-games').textContent = games;
+            document.getElementById('total-systems').textContent = systems;
+            document.getElementById('total-platforms').textContent = platforms;
+        }
+
+        // Crear tabla de análisis por plataforma
+        function createPlatformTable() {
+            const platformStats = {};
+            
+            data.forEach(item => {
+                if (!platformStats[item.platform]) {
+                    platformStats[item.platform] = {
+                        games: 0,
+                        accessories: 0,
+                        cib: 0,
+                        total: 0
+                    };
+                }
+                
+                platformStats[item.platform].total++;
+                
+                if (item.category === 'Games') {
+                    platformStats[item.platform].games++;
+                    if (item.ownership === 'CIB' || item.ownership === 'New') {
+                        platformStats[item.platform].cib++;
+                    }
+                } else if (item.category === 'Game Accessories' || item.category === 'Controllers') {
+                    platformStats[item.platform].accessories++;
+                }
+            });
+
+            const tbody = document.getElementById('platformTableBody');
+            
+            Object.entries(platformStats)
+                .sort((a, b) => b[1].games - a[1].games)
+                .forEach(([platform, stats]) => {
+                    const cibPercentage = stats.games > 0 ? Math.round((stats.cib / stats.games) * 100) : 0;
+                    const efficiency = calculateEfficiency(stats.games, cibPercentage);
+                    const recommendation = getRecommendation(stats.games, cibPercentage, efficiency);
+                    
+                    // Calcular valor de la plataforma
+                    const platformGames = data.filter(item => item.platform === platform && item.category === 'Games');
+                    const platformValue = platformGames.reduce((total, game) => total + getGameValue(game.title, game.ownership), 0);
+                    
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td><strong>${platform.replace('Nintendo ', '').replace('Sony ', '').replace('Microsoft ', '')}</strong></td>
+                        <td>${stats.games}</td>
+                        <td>${stats.accessories}</td>
+                        <td>${cibPercentage}%</td>
+                        <td>€${platformValue.toLocaleString()}</td>
+                        <td><span class="efficiency-badge ${efficiency.class}">${efficiency.label}</span></td>
+                        <td>${recommendation}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+        }
+
+        function calculateEfficiency(games, cibPercentage) {
+            const score = (games * 0.7) + (cibPercentage * 0.3);
+            if (score >= 80) return { label: 'Alta', class: 'high-efficiency' };
+            if (score >= 50) return { label: 'Media', class: 'medium-efficiency' };
+            return { label: 'Baja', class: 'low-efficiency' };
+        }
+
+        function getRecommendation(games, cibPercentage, efficiency) {
+            if (efficiency.class === 'high-efficiency') {
+                return '🎯 Continuar coleccionando';
+            } else if (games > 15 && cibPercentage < 70) {
+                return '📦 Mejorar condición de juegos existentes';
+            } else if (games < 10) {
+                return '🚀 Expandir colección';
+            } else {
+                return '⚖️ Mantener equilibrio';
+            }
+        }
+
+        // Crear gráfico temporal
+        function createTimelineChart() {
+            const monthCount = {};
+            
+            data.forEach(item => {
+                if (item.date) {
+                    const date = new Date(item.date);
+                    const monthYear = `${date.getMonth() + 1}/${date.getFullYear()}`;
+                    monthCount[monthYear] = (monthCount[monthYear] || 0) + 1;
+                }
+            });
+
+            const sortedMonths = Object.entries(monthCount)
+                .sort((a, b) => new Date(a[0]) - new Date(b[0]));
+
+            const ctx = document.getElementById('timelineChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: sortedMonths.map(([month]) => month),
+                    datasets: [{
+                        label: 'Adquisiciones',
+                        data: sortedMonths.map(([, count]) => count),
+                        borderColor: '#667eea',
+                        backgroundColor: 'rgba(102, 126, 234, 0.2)',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 3,
+                        pointBackgroundColor: '#667eea',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0,0,0,0.1)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Crear gráfico de regiones
+        function createRegionChart() {
+            const regionCount = {};
+            data.forEach(item => {
+                regionCount[item.country] = (regionCount[item.country] || 0) + 1;
+            });
+
+            const ctx = document.getElementById('regionChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(regionCount),
+                    datasets: [{
+                        data: Object.values(regionCount),
+                        backgroundColor: [
+                            '#667eea',
+                            '#764ba2',
+                            '#f093fb',
+                            '#f5576c'
+                        ],
+                        borderWidth: 3,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                font: {
+                                    size: 12
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Crear recomendaciones
+        function createRecommendations() {
+            const container = document.getElementById('recommendationsContainer');
+            
+            const recommendations = [
+                {
+                    title: '🎯 Nintendo Switch: Máxima Eficiencia',
+                    content: 'Con 27 juegos (€1.215 de valor) y 93% en CIB, es tu inversión más sólida. Continúa con títulos exclusivos y JRPGs.'
+                },
+                {
+                    title: '💎 Nintendo GameCube: Joyas Ocultas',
+                    content: 'Valor actual: €2.180. Fire Emblem: Path of Radiance (€350) y Pokémon Box (€400) son tus tesoros más valiosos.'
+                },
+                {
+                    title: '📈 Nintendo 64: Potencial de Mejora',
+                    content: 'Upgradeando tus juegos Loose+ a CIB podrías triplicar el valor (de €320 a €960). Prioriza Zelda OoT y Mario Kart 64.'
+                },
+                {
+                    title: '🔥 PlayStation 1: Clásicos Valiosos',
+                    content: 'Final Fantasy IX (€120) y Metal Gear Solid (€85) lideran tu colección. Busca Silent Hill para completar la trilogía de terror.'
+                },
+                {
+                    title: '🚀 Oportunidades de Inversión TOP 2025',
+                    content: 'GameCube y N64 están en su pico de revalorización. DS/3DS aún accesibles pero subiendo. Evita Xbox 360 por ahora.'
+                }
+            ];
+
+            recommendations.forEach(rec => {
+                const div = document.createElement('div');
+                div.className = 'recommendation-item';
+                div.innerHTML = `
+                    <h3>${rec.title}</h3>
+                    <p>${rec.content}</p>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Inicializar todo
+        document.addEventListener('DOMContentLoaded', function() {
+            calculateStats();
+            calculateCollectionValue();
+            createValueChart();
+            createPlatformTable();
+            createTimelineChart();
+            createRegionChart();
+            createRecommendations();
+        });
+    </script>
+</body>
+</html>
+                    d	Bayonetta 2	United Kingdom	Official	Nintendo	PlatinumGames	27 Dec 2024	CIB
+Nintendo Switch	Games	Owne

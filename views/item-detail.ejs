@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item Details | Game Collection</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="nav-bar">
+            <div class="nav-brand">
+                <i class="fas fa-gamepad"></i>
+                <span>Game Collection</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="/collection"><i class="fas fa-list"></i> Collection</a></li>
+                <li><a href="/add"><i class="fas fa-plus"></i> Add Item</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+
+<div class="item-detail fade-in">
+    <!-- Item Header -->
+    <div class="item-header">
+        <div class="card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div class="item-title-section">
+                    <h1 class="item-title">
+                        <i class="fas fa-gamepad"></i>
+                        <%= item.title %>
+                    </h1>
+                    <div class="item-meta">
+                        <span class="meta-item">
+                            <i class="fas fa-tv"></i>
+                            <%= item.platform %>
+                        </span>
+                        <span class="meta-item">
+                            <i class="fas fa-tag"></i>
+                            <%= item.category %>
+                        </span>
+                        <span class="meta-item">
+                            <i class="fas fa-globe"></i>
+                            <%= item.region %>
+                        </span>
+                    </div>
+                </div>
+                <div class="item-actions">
+                    <a href="/edit/<%= item.id %>" class="btn btn-primary">
+                        <i class="fas fa-edit"></i>
+                        Edit
+                    </a>
+                    <button onclick="deleteItem('<%= item.id %>', '<%= item.title %>')" class="btn btn-danger">
+                        <i class="fas fa-trash"></i>
+                        Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-3 gap-4">
+        <!-- Main Details -->
+        <div class="col-span-2">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-info-circle"></i>
+                        Game Details
+                    </h2>
+                </div>
+                <div class="details-grid">
+                    <!-- Publisher & Developer -->
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <label class="detail-label">
+                                <i class="fas fa-building"></i>
+                                Publisher
+                            </label>
+                            <div class="detail-value">
+                                <%= item.publisher || 'Not specified' %>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <label class="detail-label">
+                                <i class="fas fa-code"></i>
+                                Developer
+                            </label>
+                            <div class="detail-value">
+                                <%= item.developer || 'Not specified' %>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Condition & Release Type -->
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <label class="detail-label">
+                                <i class="fas fa-box"></i>
+                                Condition
+                            </label>
+                            <div class="detail-value">
+                                <span class="badge badge-<%= item.ownershipCondition === 'CIB' || item.ownershipCondition === 'New' ? 'success' : item.ownershipCondition === 'Loose' ? 'warning' : 'info' %> badge-lg">
+                                    <%= item.ownershipCondition %>
+                                    <% if (item.ownershipCondition === 'CIB') { %> (Complete in Box)<% } %>
+                                    <% if (item.ownershipCondition === 'New') { %> (Sealed)<% } %>
+                                    <% if (item.ownershipCondition === 'Loose+') { %> (with Manual)<% } %>
+                                    <% if (item.ownershipCondition === 'M+B') { %> (Manual + Box)<% } %>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <label class="detail-label">
+                                <i class="fas fa-star"></i>
+                                Release Type
+                            </label>
+                            <div class="detail-value">
+                                <span class="badge badge-info badge-lg">
+                                    <%= item.releaseType || 'Official' %>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dates & Value -->
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <label class="detail-label">
+                                <i class="fas fa-calendar"></i>
+                                Acquisition Date
+                            </label>
+                            <div class="detail-value">
+                                <% if (item.acquisitionDate) { %>
+                                    <%= new Date(item.acquisitionDate).toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' }) %>
+                                <% } else { %>
+                                    <span class="text-muted">Not specified</span>
+                                <% } %>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <label class="detail-label">
+                                <i class="fas fa-euro-sign"></i>
+                                Estimated Value
+                            </label>
+                            <div class="detail-value">
+                                <% if (item.estimatedValue) { %>
+                                    <span class="value-highlight">€<%= item.estimatedValue %></span>
+                                <% } else { %>
+                                    <span class="text-muted">Not specified</span>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notes -->
+                    <% if (item.notes) { %>
+                    <div class="detail-full">
+                        <label class="detail-label">
+                            <i class="fas fa-sticky-note"></i>
+                            Notes
+                        </label>
+                        <div class="detail-value notes-content">
+                            <%= item.notes %>
+                        </div>
+                    </div>
+                    <% } %>
+                </div>
+            </div>
+
+            <!-- Action History (placeholder for future feature) -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-history"></i>
+                        Recent Activity
+                    </h3>
+                </div>
+                <div class="activity-timeline">
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <strong>Item added to collection</strong>
+                            <span class="activity-date">
+                                <% if (item.acquisitionDate) { %>
+                                    <%= new Date(item.acquisitionDate).toLocaleDateString('es-ES') %>
+                                <% } else { %>
+                                    Recently
+                                <% } %>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div>
+            <!-- Quick Stats -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-chart-bar"></i>
+                        Quick Stats
+                    </h3>
+                </div>
+                <div class="stats-list">
+                    <div class="stat-item">
+                        <div class="stat-label">Platform</div>
+                        <div class="stat-value">
+                            <%= item.platform.replace('Nintendo ', '').replace('Sony ', '').replace('Microsoft ', '') %>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Category</div>
+                        <div class="stat-value"><%= item.category %></div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Region</div>
+                        <div class="stat-value"><%= item.region %></div>
+                    </div>
+                    <% if (item.estimatedValue) { %>
+                    <div class="stat-item highlight">
+                        <div class="stat-label">Value</div>
+                        <div class="stat-value">€<%= item.estimatedValue %></div>
+                    </div>
+                    <% } %>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-bolt"></i>
+                        Quick Actions
+                    </h3>
+                </div>
+                <div class="quick-actions">
+                    <a href="/edit/<%= item.id %>" class="action-btn">
+                        <i class="fas fa-edit"></i>
+                        Edit Details
+                    </a>
+                    <button onclick="duplicateItem()" class="action-btn">
+                        <i class="fas fa-copy"></i>
+                        Duplicate Item
+                    </button>
+                    <button onclick="shareItem()" class="action-btn">
+                        <i class="fas fa-share"></i>
+                        Share Item
+                    </button>
+                    <a href="/collection?platform=<%= encodeURIComponent(item.platform) %>" class="action-btn">
+                        <i class="fas fa-search"></i>
+                        View Similar
+                    </a>
+                </div>
+            </div>
+
+            <!-- Market Info (placeholder for future feature) -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-chart-line"></i>
+                        Market Info
+                    </h3>
+                </div>
+                <div class="market-info">
+                    <div class="market-item">
+                        <div class="market-label">Current Value</div>
+                        <div class="market-value">
+                            <% if (item.estimatedValue) { %>
+                                €<%= item.estimatedValue %>
+                            <% } else { %>
+                                <span class="text-muted">Not available</span>
+                            <% } %>
+                        </div>
+                    </div>
+                    <div class="market-item">
+                        <div class="market-label">Condition Impact</div>
+                        <div class="market-value">
+                            <% if (item.ownershipCondition === 'CIB' || item.ownershipCondition === 'New') { %>
+                                <span class="text-success">+20-50%</span>
+                            <% } else if (item.ownershipCondition === 'Loose') { %>
+                                <span class="text-warning">-30-40%</span>
+                            <% } else { %>
+                                <span class="text-info">Standard</span>
+                            <% } %>
+                        </div>
+                    </div>
+                    <div class="market-note">
+                        <i class="fas fa-info-circle"></i>
+                        Prices vary by region and condition
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="item-navigation">
+        <div class="card">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="/collection" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Collection
+                </a>
+                <div class="nav-actions">
+                    <button onclick="history.back()" class="btn btn-secondary">
+                        <i class="fas fa-undo"></i>
+                        Previous Page
+                    </button>
+                    <a href="/add" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Add Another Item
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Delete item functionality
+async function deleteItem(itemId, itemTitle) {
+    const confirmDelete = confirm(`Are you sure you want to delete "${itemTitle}"? This action cannot be undone.`);
+    
+    if (!confirmDelete) return;
+
+    try {
+        const response = await apiCall(`/api/collection/${itemId}`, {
+            method: 'DELETE'
+        });
+
+        if (response.success) {
+            showToast(`"${itemTitle}" has been deleted successfully`, 'success');
+            
+            setTimeout(() => {
+                window.location.href = '/collection';
+            }, 1500);
+        }
+    } catch (error) {
+        showToast(`Failed to delete "${itemTitle}"`, 'error');
+    }
+}
+
+// Duplicate item functionality
+function duplicateItem() {
+    const item = <%- JSON.stringify(item) %>;
+    const params = new URLSearchParams();
+    
+    // Copy item data to add form
+    params.set('title', item.title + ' (Copy)');
+    params.set('platform', item.platform);
+    params.set('category', item.category);
+    params.set('region', item.region);
+    if (item.publisher) params.set('publisher', item.publisher);
+    if (item.developer) params.set('developer', item.developer);
+    params.set('ownershipCondition', item.ownershipCondition);
+    if (item.releaseType) params.set('releaseType', item.releaseType);
+    if (item.estimatedValue) params.set('estimatedValue', item.estimatedValue);
+    if (item.notes) params.set('notes', `${item.notes} (Duplicate)`);
+    
+    window.location.href = `/add?${params.toString()}`;
+}
+
+// Share item functionality
+function shareItem() {
+    const item = <%- JSON.stringify(item) %>;
+    const shareText = `Check out this game in my collection: ${item.title} for ${item.platform}`;
+    const shareUrl = window.location.href;
+    
+    if (navigator.share) {
+        navigator.share({
+            title: `${item.title} - Game Collection`,
+            text: shareText,
+            url: shareUrl
+        }).then(() => {
+            showToast('Item shared successfully!', 'success');
+        }).catch(error => {
+            console.log('Error sharing:', error);
+            fallbackShare(shareText, shareUrl);
+        });
+    } else {
+        fallbackShare(shareText, shareUrl);
+    }
+}
+
+function fallbackShare(text, url) {
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(`${text}\n${url}`).then(() => {
+            showToast('Share link copied to clipboard!', 'success');
+        });
+    } else {
+        // Create temporary textarea for older browsers
+        const textarea = document.createElement('textarea');
+        textarea.value = `${text}\n${url}`;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast('Share link copied to clipboard!', 'success');
+    }
+}
+
+// Keyboard shortcuts
+document.addEventListener('keydown', function(e) {
+    // E to edit
+    if (e.key === 'e' && !e.ctrlKey && !e.metaKey && e.target.tagName !== 'INPUT') {
+        e.preventDefault();
+        window.location.href = '/edit/<%= item.id %>';
+    }
+    
+    // D to duplicate
+    if (e.key === 'd' && !e.ctrlKey && !e.metaKey && e.target.tagName !== 'INPUT') {
+        e.preventDefault();
+        duplicateItem();
+    }
+    
+    // Escape to go back
+    if (e.key === 'Escape') {
+        window.location.href = '/collection';
+    }
+});
+
+// Enhanced interactions
+document.addEventListener('DOMContentLoaded', function() {
+    // Add hover effects to action buttons
+    document.querySelectorAll('.action-btn').forEach(btn => {
+        btn.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateX(4px)';
+        });
+        
+        btn.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateX(0)';
+        });
+    });
+    
+    // Add click effect to stats
+    document.querySelectorAll('.stat-item').forEach(item => {
+        item.addEventListener('click', function() {
+            this.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 150);
+        });
+    });
+});
+</script>
+
+<style>
+/* Item detail specific styles */
+.item-detail {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.item-header {
+    margin-bottom: var(--spacing-xl);
+}
+
+.item-title {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-primary);
+}
+
+.item-meta {
+    display: flex;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+.item-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.col-span-2 {
+    grid-column: span 2;
+}
+
+.details-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.detail-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+}
+
+.detail-full {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.detail-label {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.detail-value {
+    font-size: 1rem;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.badge-lg {
+    font-size: 0.875rem;
+    padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.value-highlight {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--success);
+}
+
+.notes-content {
+    background: var(--bg-secondary);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-sm);
+    border-left: 4px solid var(--primary);
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.stats-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.stat-item {
+    display: flex;
+    justify-content: between;
+    align-items: center;
+    padding: var(--spacing-sm);
+    border-radius: var(--border-radius-sm);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.stat-item:hover {
+    background: var(--bg-secondary);
+}
+
+.stat-item.highlight {
+    background: linear-gradient(135deg, rgba(72, 187, 120, 0.1), rgba(72, 187, 120, 0.05));
+    border-left: 4px solid var(--success);
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    flex: 1;
+}
+
+.stat-value {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.quick-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: var(--border-radius-sm);
+    transition: all 0.2s ease;
+    cursor: pointer;
+    font-size: 0.875rem;
+}
+
+.action-btn:hover {
+    background: var(--bg-secondary);
+    color: var(--primary);
+    transform: translateX(4px);
+}
+
+.market-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.market-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm);
+    border-radius: var(--border-radius-sm);
+}
+
+.market-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.market-value {
+    font-weight: 600;
+}
+
+.market-note {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: center;
+    padding: var(--spacing-sm);
+    background: var(--bg-secondary);
+    border-radius: var(--border-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+}
+
+.activity-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: var(--bg-secondary);
+    border-radius: var(--border-radius-sm);
+    border-left: 4px solid var(--primary);
+}
+
+.activity-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+}
+
+.activity-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.activity-date {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.item-navigation {
+    margin-top: var(--spacing-xl);
+    padding-top: var(--spacing-xl);
+    border-top: 2px solid var(--border-color);
+}
+
+.nav-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+    .grid-cols-3 {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .grid-cols-3 {
+        grid-template-columns: 1fr;
+    }
+    
+    .col-span-2 {
+        grid-column: span 1;
+    }
+    
+    .detail-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .item-meta {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+    
+    .item-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .nav-actions {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 640px) {
+    .item-title {
+        font-size: 1.5rem;
+    }
+    
+    .value-highlight {
+        font-size: 1.25rem;
+    }
+}
+
+/* Text utilities */
+.text-success { color: var(--success); }
+.text-warning { color: var(--warning); }
+.text-info { color: var(--info); }
+</style>
+
+    </div>
+</body>
+</html>

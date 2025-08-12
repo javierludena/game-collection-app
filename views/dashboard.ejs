@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | Game Collection</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Charts will be loaded at bottom of page -->
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <style>
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .loading-content {
+            text-align: center;
+            color: white;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h2>🎮 Loading Game Collection...</h2>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="app" id="app" style="opacity: 0;">
+        <div class="container">
+            <!-- Header -->
+            <div class="header fade-in">
+                <h1><i class="fas fa-gamepad"></i> Game Collection Manager</h1>
+                <p>Manage and analyze your video game collection with style</p>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="nav fade-in-delay">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="/" class="active">
+                            <i class="fas fa-chart-pie"></i>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/collection">
+                            <i class="fas fa-list"></i>
+                            My Collection
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/add">
+                            <i class="fas fa-plus"></i>
+                            Add Item
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" onclick="toggleTheme()">
+                            <i class="fas fa-moon" id="themeIcon"></i>
+                            <span id="themeText">Dark Mode</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard fade-in">
+                <!-- Stats Overview -->
+                <div class="grid grid-cols-4 mb-5">
+                    <div class="card stats-card">
+                        <div class="stats-number" id="totalItems"><%= stats.totalItems %></div>
+                        <div class="stats-label">Total Items</div>
+                    </div>
+                    <div class="card stats-card">
+                        <div class="stats-number" id="totalGames"><%= stats.totalGames %></div>
+                        <div class="stats-label">Games</div>
+                    </div>
+                    <div class="card stats-card">
+                        <div class="stats-number" id="totalSystems"><%= stats.totalSystems %></div>
+                        <div class="stats-label">Systems</div>
+                    </div>
+                    <div class="card stats-card">
+                        <div class="stats-number">€<span id="totalValue"><%= stats.totalValue.toLocaleString() %></span></div>
+                        <div class="stats-label">Total Value</div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card mb-5">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-bolt"></i>
+                            Quick Actions
+                        </h3>
+                    </div>
+                    <div class="d-flex gap-3 justify-content-center">
+                        <a href="/add" class="btn btn-primary btn-lg">
+                            <i class="fas fa-plus"></i>
+                            Add New Game
+                        </a>
+                        <a href="/collection" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-list"></i>
+                            View Collection
+                        </a>
+                        <button onclick="refreshData()" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-refresh"></i>
+                            Refresh Data
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="grid grid-cols-2 mb-5">
+                    <!-- Platform Distribution -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-chart-pie"></i>
+                                Games by Platform
+                            </h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="platformChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Value Distribution -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-euro-sign"></i>
+                                Value by Platform
+                            </h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="valueChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline (Hidden) -->
+                <div class="card mb-5" style="display: none;">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-chart-line"></i>
+                            Acquisition Timeline
+                        </h3>
+                    </div>
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="timelineChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Platform Analysis Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-table"></i>
+                            Platform Analysis
+                        </h3>
+                        <p class="card-subtitle">Detailed breakdown by gaming platform</p>
+                    </div>
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Platform</th>
+                                    <th>Games</th>
+                                    <th>Total Items</th>
+                                    <th>CIB %</th>
+                                    <th>Total Value</th>
+                                    <th>Efficiency</th>
+                                </tr>
+                            </thead>
+                            <tbody id="platformTableBody">
+                                <% platformAnalysis.forEach(platform => { %>
+                                <tr>
+                                    <td>
+                                        <strong><%= platform.name %></strong>
+                                    </td>
+                                    <td><%= platform.games %></td>
+                                    <td><%= platform.totalItems %></td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span><%= platform.cibPercentage %>%</span>
+                                            <div class="progress-bar" style="width: 50px; height: 8px; background: var(--gray-200); border-radius: 4px; overflow: hidden;">
+                                                <div class="progress-fill" style="width: <%= platform.cibPercentage %>%; height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary));"></div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="item-value">€<%= platform.totalValue.toLocaleString() %></td>
+                                    <td>
+                                        <span class="badge badge-<%= platform.efficiency.class === 'high' ? 'success' : platform.efficiency.class === 'medium' ? 'warning' : 'danger' %>">
+                                            <%= platform.efficiency.label %>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="text-center mt-5">
+                <div class="card">
+                    <p class="mb-0">
+                        <i class="fas fa-heart" style="color: #f56565;"></i>
+                        Made with love for game collectors
+                        <i class="fas fa-gamepad" style="color: #667eea;"></i>
+                    </p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script>
+        // App initialization
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+                document.getElementById('app').style.opacity = '1';
+                document.getElementById('app').style.transition = 'opacity 0.5s ease';
+            }, 1000);
+
+            initializeTheme();
+            initializeApp();
+        });
+
+        // Theme management
+        function initializeTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            updateThemeUI(savedTheme);
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeUI(newTheme);
+            
+            showToast(`Switched to ${newTheme} mode`, 'info');
+        }
+
+        function updateThemeUI(theme) {
+            const icon = document.getElementById('themeIcon');
+            const text = document.getElementById('themeText');
+            
+            if (theme === 'dark') {
+                icon.className = 'fas fa-sun';
+                text.textContent = 'Light Mode';
+            } else {
+                icon.className = 'fas fa-moon';
+                text.textContent = 'Dark Mode';
+            }
+        }
+
+        // Toast notifications
+        function showToast(message, type = 'info', duration = 3000) {
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <div class="toast-content">
+                    <i class="fas fa-${getToastIcon(type)}"></i>
+                    <span>${message}</span>
+                </div>
+                <button class="toast-close" onclick="this.parentElement.remove()">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            const container = document.getElementById('toastContainer');
+            container.appendChild(toast);
+            
+            setTimeout(() => toast.classList.add('show'), 100);
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, duration);
+        }
+
+        function getToastIcon(type) {
+            const icons = {
+                success: 'check-circle',
+                error: 'exclamation-triangle',
+                warning: 'exclamation-circle',
+                info: 'info-circle'
+            };
+            return icons[type] || 'info-circle';
+        }
+
+        function initializeApp() {
+            // Wait for Chart.js to load with timeout
+            let attempts = 0;
+            const maxAttempts = 50; // 5 seconds max
+            
+            function tryInitCharts() {
+                attempts++;
+                if (typeof Chart === 'undefined') {
+                    if (attempts < maxAttempts) {
+                        console.log(`⏳ Waiting for Chart.js to load... (${attempts}/${maxAttempts})`);
+                        setTimeout(tryInitCharts, 100);
+                        return;
+                    } else {
+                        console.error('❌ Chart.js failed to load after 5 seconds, showing fallback');
+                        showChartFallback();
+                        return;
+                    }
+                }
+                console.log('📊 Chart.js loaded, creating charts...');
+                setTimeout(() => {
+                    createPlatformChart();
+                    createValueChart(); 
+                    createTimelineChart();
+                }, 200);
+            }
+            
+            tryInitCharts();
+        }
+        
+        function showChartFallback() {
+            // Show text fallback when charts can't load
+            ['platformChart', 'valueChart', 'timelineChart'].forEach(id => {
+                const canvas = document.getElementById(id);
+                if (canvas) {
+                    const ctx = canvas.getContext('2d');
+                    ctx.font = '16px Inter';
+                    ctx.textAlign = 'center';
+                    ctx.fillStyle = '#9ca3af';
+                    ctx.fillText('Chart library failed to load', canvas.width / 2, canvas.height / 2);
+                }
+            });
+        }
+
+        // Chart colors
+        const chartColors = {
+            primary: '#667eea',
+            secondary: '#764ba2',
+            success: '#48bb78',
+            warning: '#ed8936',
+            danger: '#f56565',
+            info: '#4299e1',
+            gradient: ['#667eea', '#764ba2', '#48bb78', '#ed8936', '#f56565', '#4299e1', '#9f7aea', '#38b2ac']
+        };
+
+        // Platform Chart
+        function createPlatformChart() {
+            if (typeof Chart === 'undefined') {
+                console.error('❌ Chart.js not loaded!');
+                return;
+            }
+            const ctx = document.getElementById('platformChart').getContext('2d');
+            const platformData = <%- JSON.stringify(platformAnalysis) %>;
+            
+            const data = platformData.filter(p => p.games > 0).slice(0, 6);
+            
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: data.map(p => p.name.replace('Nintendo ', '').replace('Sony ', '').replace('Microsoft ', '')),
+                    datasets: [{
+                        data: data.map(p => p.games),
+                        backgroundColor: chartColors.gradient.slice(0, data.length),
+                        borderWidth: 0,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                usePointStyle: true,
+                                font: { size: 12 }
+                            }
+                        }
+                    },
+                    cutout: '60%'
+                }
+            });
+        }
+
+        // Value Chart
+        function createValueChart() {
+            if (typeof Chart === 'undefined') {
+                console.error('❌ Chart.js not loaded!');
+                return;
+            }
+            const ctx = document.getElementById('valueChart').getContext('2d');
+            const platformData = <%- JSON.stringify(platformAnalysis) %>;
+            
+            const data = platformData
+                .filter(p => p.totalValue > 0)
+                .sort((a, b) => b.totalValue - a.totalValue)
+                .slice(0, 8);
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.map(p => p.name.replace('Nintendo ', '').replace('Sony ', '').replace('Microsoft ', '')),
+                    datasets: [{
+                        label: 'Total Value (€)',
+                        data: data.map(p => p.totalValue),
+                        backgroundColor: chartColors.gradient.slice(0, data.length),
+                        borderRadius: 8,
+                        borderSkipped: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { callback: function(value) { return '€' + value; } }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Timeline Chart
+        function createTimelineChart() {
+            if (typeof Chart === 'undefined') {
+                console.error('❌ Chart.js not loaded!');
+                return;
+            }
+            const ctx = document.getElementById('timelineChart').getContext('2d');
+            const timelineData = <%- JSON.stringify(timelineData) %>;
+            
+            if (timelineData.length === 0) {
+                ctx.font = '16px Inter';
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#9ca3af';
+                ctx.fillText('No timeline data available', ctx.canvas.width / 2, ctx.canvas.height / 2);
+                return;
+            }
+            
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: timelineData.map(d => new Date(d.month).toLocaleDateString('es-ES', { year: 'numeric', month: 'short' })),
+                    datasets: [{
+                        label: 'Items Added',
+                        data: timelineData.map(d => d.count),
+                        borderColor: chartColors.primary,
+                        backgroundColor: chartColors.primary + '20',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        // Refresh data function
+        async function refreshData() {
+            showToast('Refreshing dashboard data...', 'info');
+            setTimeout(() => location.reload(), 1000);
+        }
+
+        // API helper
+        async function apiCall(url, options = {}) {
+            try {
+                const response = await fetch(url, {
+                    headers: { 'Content-Type': 'application/json', ...options.headers },
+                    ...options
+                });
+                return await response.json();
+            } catch (error) {
+                showToast(error.message, 'error');
+                throw error;
+            }
+        }
+    </script>
+
+    <style>
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            box-shadow: var(--shadow-lg);
+            border-left: 4px solid var(--info);
+            min-width: 300px;
+            transform: translateX(400px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .toast-success { border-left-color: var(--success); }
+        .toast-error { border-left-color: var(--danger); }
+        .toast-warning { border-left-color: var(--warning); }
+        .toast-info { border-left-color: var(--info); }
+
+        .toast-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: var(--spacing-xs);
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+        }
+
+        .toast-close:hover {
+            background: var(--gray-100);
+        }
+    </style>
+    
+    <!-- Load Chart.js with fallbacks -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    <script>
+        // Fallback CDN if primary fails
+        if (typeof Chart === 'undefined') {
+            console.log('⚠️  Primary Chart.js CDN failed, loading fallback...');
+            const script = document.createElement('script');
+            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js';
+            script.onload = function() {
+                console.log('✅ Fallback Chart.js loaded successfully');
+            };
+            script.onerror = function() {
+                console.error('❌ All Chart.js CDNs failed to load');
+            };
+            document.head.appendChild(script);
+        } else {
+            console.log('✅ Chart.js loaded successfully');
+        }
+    </script>
+</body>
+</html>

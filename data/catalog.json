@@ -1,0 +1,882 @@
+[
+  {
+    "title": "The Legend of Zelda: Breath of the Wild",
+    "platform": "Nintendo Switch",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EPD",
+    "region": "PAL España"
+  },
+  {
+    "title": "Super Mario Odyssey",
+    "platform": "Nintendo Switch",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EPD",
+    "region": "PAL España"
+  },
+  {
+    "title": "Mario Kart 8 Deluxe",
+    "platform": "Nintendo Switch",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "Super Smash Bros. Ultimate",
+    "platform": "Nintendo Switch",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "HAL Laboratory",
+    "region": "PAL España"
+  },
+  {
+    "title": "Animal Crossing: New Horizons",
+    "platform": "Nintendo Switch",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EPD",
+    "region": "PAL España"
+  },
+  {
+    "title": "Metroid Dread",
+    "platform": "Nintendo Switch",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Mercury Steam",
+    "region": "PAL España"
+  },
+  {
+    "title": "Fire Emblem: Three Houses",
+    "platform": "Nintendo Switch",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Intelligent Systems",
+    "region": "PAL España"
+  },
+  {
+    "title": "Xenoblade Chronicles 3",
+    "platform": "Nintendo Switch",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Monolith Soft",
+    "region": "PAL España"
+  },
+  {
+    "title": "Splatoon 3",
+    "platform": "Nintendo Switch",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EPD",
+    "region": "PAL España"
+  },
+  {
+    "title": "The Legend of Zelda: Tears of the Kingdom",
+    "platform": "Nintendo Switch",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EPD",
+    "region": "PAL España"
+  },
+  {
+    "title": "Final Fantasy VII",
+    "platform": "Sony PlayStation",
+    "category": "Games",
+    "publisher": "Square",
+    "developer": "Square",
+    "region": "PAL España"
+  },
+  {
+    "title": "Final Fantasy VIII",
+    "platform": "Sony PlayStation",
+    "category": "Games",
+    "publisher": "Square",
+    "developer": "Square",
+    "region": "PAL España"
+  },
+  {
+    "title": "Final Fantasy IX",
+    "platform": "Sony PlayStation",
+    "category": "Games",
+    "publisher": "Square",
+    "developer": "Square",
+    "region": "PAL España"
+  },
+  {
+    "title": "Crash Bandicoot",
+    "platform": "Sony PlayStation",
+    "category": "Games",
+    "publisher": "Sony Computer Entertainment",
+    "developer": "Naughty Dog",
+    "region": "PAL España"
+  },
+  {
+    "title": "Crash Bandicoot 2: Cortex Strikes Back",
+    "platform": "Sony PlayStation",
+    "category": "Games",
+    "publisher": "Sony Computer Entertainment",
+    "developer": "Naughty Dog",
+    "region": "PAL España"
+  },
+  {
+    "title": "Crash Bandicoot 3: Warped",
+    "platform": "Sony PlayStation",
+    "category": "Games",
+    "publisher": "Sony Computer Entertainment",
+    "developer": "Naughty Dog",
+    "region": "PAL España"
+  },
+  {
+    "title": "Spyro the Dragon",
+    "platform": "Sony PlayStation",
+    "category": "Games",
+    "publisher": "Sony Computer Entertainment",
+    "developer": "Insomniac Games",
+    "region": "PAL España"
+  },
+  {
+    "title": "Spyro 2: Ripto's Rage",
+    "platform": "Sony PlayStation",
+    "category": "Games",
+    "publisher": "Sony Computer Entertainment",
+    "developer": "Insomniac Games",
+    "region": "PAL España"
+  },
+  {
+    "title": "Spyro: Year of the Dragon",
+    "platform": "Sony PlayStation",
+    "category": "Games",
+    "publisher": "Sony Computer Entertainment",
+    "developer": "Insomniac Games",
+    "region": "PAL España"
+  },
+  {
+    "title": "Metal Gear Solid",
+    "platform": "Sony PlayStation",
+    "category": "Games",
+    "publisher": "Konami",
+    "developer": "Konami",
+    "region": "PAL España"
+  },
+  {
+    "title": "Resident Evil",
+    "platform": "Sony PlayStation",
+    "category": "Games",
+    "publisher": "Capcom",
+    "developer": "Capcom",
+    "region": "PAL España"
+  },
+  {
+    "title": "Resident Evil 2",
+    "platform": "Sony PlayStation",
+    "category": "Games",
+    "publisher": "Capcom",
+    "developer": "Capcom",
+    "region": "PAL España"
+  },
+  {
+    "title": "Resident Evil 3: Nemesis",
+    "platform": "Sony PlayStation",
+    "category": "Games",
+    "publisher": "Capcom",
+    "developer": "Capcom",
+    "region": "PAL España"
+  },
+  {
+    "title": "Silent Hill",
+    "platform": "Sony PlayStation",
+    "category": "Games",
+    "publisher": "Konami",
+    "developer": "Team Silent",
+    "region": "PAL España"
+  },
+  {
+    "title": "Silent Hill 2",
+    "platform": "Sony PlayStation 2",
+    "category": "Games",
+    "publisher": "Konami",
+    "developer": "Team Silent",
+    "region": "PAL España"
+  },
+  {
+    "title": "Grand Theft Auto: Vice City",
+    "platform": "Sony PlayStation 2",
+    "category": "Games",
+    "publisher": "Rockstar Games",
+    "developer": "Rockstar North",
+    "region": "PAL España"
+  },
+  {
+    "title": "Grand Theft Auto: San Andreas",
+    "platform": "Sony PlayStation 2",
+    "category": "Games",
+    "publisher": "Rockstar Games",
+    "developer": "Rockstar North",
+    "region": "PAL España"
+  },
+  {
+    "title": "God of War",
+    "platform": "Sony PlayStation 2",
+    "category": "Games",
+    "publisher": "Sony Computer Entertainment",
+    "developer": "Santa Monica Studio",
+    "region": "PAL España"
+  },
+  {
+    "title": "God of War II",
+    "platform": "Sony PlayStation 2",
+    "category": "Games",
+    "publisher": "Sony Computer Entertainment",
+    "developer": "Santa Monica Studio",
+    "region": "PAL España"
+  },
+  {
+    "title": "Shadow of the Colossus",
+    "platform": "Sony PlayStation 2",
+    "category": "Games",
+    "publisher": "Sony Computer Entertainment",
+    "developer": "Team Ico",
+    "region": "PAL España"
+  },
+  {
+    "title": "The Legend of Zelda: Wind Waker",
+    "platform": "Nintendo GameCube",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "The Legend of Zelda: Twilight Princess",
+    "platform": "Nintendo GameCube",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "Super Mario Sunshine",
+    "platform": "Nintendo GameCube",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "Metroid Prime",
+    "platform": "Nintendo GameCube",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Retro Studios",
+    "region": "PAL España"
+  },
+  {
+    "title": "Metroid Prime 2: Echoes",
+    "platform": "Nintendo GameCube",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Retro Studios",
+    "region": "PAL España"
+  },
+  {
+    "title": "Super Smash Bros. Melee",
+    "platform": "Nintendo GameCube",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "HAL Laboratory",
+    "region": "PAL España"
+  },
+  {
+    "title": "Pikmin",
+    "platform": "Nintendo GameCube",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "Pikmin 2",
+    "platform": "Nintendo GameCube",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "Animal Crossing",
+    "platform": "Nintendo GameCube",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "F-Zero GX",
+    "platform": "Nintendo GameCube",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Amusement Vision",
+    "region": "PAL España"
+  },
+  {
+    "title": "The Legend of Zelda: Ocarina of Time",
+    "platform": "Nintendo 64",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "The Legend of Zelda: Majora's Mask",
+    "platform": "Nintendo 64",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "Super Mario 64",
+    "platform": "Nintendo 64",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "Mario Kart 64",
+    "platform": "Nintendo 64",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "Super Smash Bros.",
+    "platform": "Nintendo 64",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "HAL Laboratory",
+    "region": "PAL España"
+  },
+  {
+    "title": "GoldenEye 007",
+    "platform": "Nintendo 64",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Rare",
+    "region": "PAL España"
+  },
+  {
+    "title": "Perfect Dark",
+    "platform": "Nintendo 64",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Rare",
+    "region": "PAL España"
+  },
+  {
+    "title": "Banjo-Kazooie",
+    "platform": "Nintendo 64",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Rare",
+    "region": "PAL España"
+  },
+  {
+    "title": "Banjo-Tooie",
+    "platform": "Nintendo 64",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Rare",
+    "region": "PAL España"
+  },
+  {
+    "title": "Pokémon Red",
+    "platform": "Nintendo Game Boy",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Game Freak",
+    "region": "PAL España"
+  },
+  {
+    "title": "Pokémon Blue",
+    "platform": "Nintendo Game Boy",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Game Freak",
+    "region": "PAL España"
+  },
+  {
+    "title": "Pokémon Yellow",
+    "platform": "Nintendo Game Boy",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Game Freak",
+    "region": "PAL España"
+  },
+  {
+    "title": "Tetris",
+    "platform": "Nintendo Game Boy",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo",
+    "region": "PAL España"
+  },
+  {
+    "title": "Super Mario Land",
+    "platform": "Nintendo Game Boy",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo",
+    "region": "PAL España"
+  },
+  {
+    "title": "Super Mario Land 2: 6 Golden Coins",
+    "platform": "Nintendo Game Boy",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo",
+    "region": "PAL España"
+  },
+  {
+    "title": "The Legend of Zelda: Link's Awakening",
+    "platform": "Nintendo Game Boy",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "Pokémon Gold",
+    "platform": "Nintendo Game Boy Color",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Game Freak",
+    "region": "PAL España"
+  },
+  {
+    "title": "Pokémon Silver",
+    "platform": "Nintendo Game Boy Color",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Game Freak",
+    "region": "PAL España"
+  },
+  {
+    "title": "Pokémon Crystal",
+    "platform": "Nintendo Game Boy Color",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Game Freak",
+    "region": "PAL España"
+  },
+  {
+    "title": "The Legend of Zelda: Oracle of Ages",
+    "platform": "Nintendo Game Boy Color",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Capcom",
+    "region": "PAL España"
+  },
+  {
+    "title": "The Legend of Zelda: Oracle of Seasons",
+    "platform": "Nintendo Game Boy Color",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Capcom",
+    "region": "PAL España"
+  },
+  {
+    "title": "Pokémon Ruby",
+    "platform": "Nintendo Game Boy Advance",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Game Freak",
+    "region": "PAL España"
+  },
+  {
+    "title": "Pokémon Sapphire",
+    "platform": "Nintendo Game Boy Advance",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Game Freak",
+    "region": "PAL España"
+  },
+  {
+    "title": "Pokémon Emerald",
+    "platform": "Nintendo Game Boy Advance",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Game Freak",
+    "region": "PAL España"
+  },
+  {
+    "title": "Super Mario Advance",
+    "platform": "Nintendo Game Boy Advance",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo",
+    "region": "PAL España"
+  },
+  {
+    "title": "Super Mario Advance 2: Super Mario World",
+    "platform": "Nintendo Game Boy Advance",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo",
+    "region": "PAL España"
+  },
+  {
+    "title": "The Legend of Zelda: A Link to the Past",
+    "platform": "Nintendo Game Boy Advance",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo",
+    "region": "PAL España"
+  },
+  {
+    "title": "The Legend of Zelda: The Minish Cap",
+    "platform": "Nintendo Game Boy Advance",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Capcom",
+    "region": "PAL España"
+  },
+  {
+    "title": "Metroid: Fusion",
+    "platform": "Nintendo Game Boy Advance",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo R&D1",
+    "region": "PAL España"
+  },
+  {
+    "title": "Metroid: Zero Mission",
+    "platform": "Nintendo Game Boy Advance",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo R&D1",
+    "region": "PAL España"
+  },
+  {
+    "title": "Castlevania: Aria of Sorrow",
+    "platform": "Nintendo Game Boy Advance",
+    "category": "Games",
+    "publisher": "Konami",
+    "developer": "Konami",
+    "region": "PAL España"
+  },
+  {
+    "title": "Fire Emblem: The Blazing Blade",
+    "platform": "Nintendo Game Boy Advance",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Intelligent Systems",
+    "region": "PAL España"
+  },
+  {
+    "title": "Pokémon Diamond",
+    "platform": "Nintendo DS",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Game Freak",
+    "region": "PAL España"
+  },
+  {
+    "title": "Pokémon Pearl",
+    "platform": "Nintendo DS",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Game Freak",
+    "region": "PAL España"
+  },
+  {
+    "title": "Pokémon Platinum",
+    "platform": "Nintendo DS",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Game Freak",
+    "region": "PAL España"
+  },
+  {
+    "title": "New Super Mario Bros.",
+    "platform": "Nintendo DS",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "Super Mario 64 DS",
+    "platform": "Nintendo DS",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "Mario Kart DS",
+    "platform": "Nintendo DS",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "The Legend of Zelda: Phantom Hourglass",
+    "platform": "Nintendo DS",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "The Legend of Zelda: Spirit Tracks",
+    "platform": "Nintendo DS",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "Animal Crossing: Wild World",
+    "platform": "Nintendo DS",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "Pokémon Black",
+    "platform": "Nintendo DS",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Game Freak",
+    "region": "PAL España"
+  },
+  {
+    "title": "Pokémon White",
+    "platform": "Nintendo DS",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Game Freak",
+    "region": "PAL España"
+  },
+  {
+    "title": "Pokémon X",
+    "platform": "Nintendo 3DS",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Game Freak",
+    "region": "PAL España"
+  },
+  {
+    "title": "Pokémon Y",
+    "platform": "Nintendo 3DS",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Game Freak",
+    "region": "PAL España"
+  },
+  {
+    "title": "Super Mario 3D Land",
+    "platform": "Nintendo 3DS",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "Mario Kart 7",
+    "platform": "Nintendo 3DS",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "The Legend of Zelda: Ocarina of Time 3D",
+    "platform": "Nintendo 3DS",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Grezzo",
+    "region": "PAL España"
+  },
+  {
+    "title": "The Legend of Zelda: A Link Between Worlds",
+    "platform": "Nintendo 3DS",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "Kid Icarus: Uprising",
+    "platform": "Nintendo 3DS",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Project Sora",
+    "region": "PAL España"
+  },
+  {
+    "title": "Fire Emblem Awakening",
+    "platform": "Nintendo 3DS",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Intelligent Systems",
+    "region": "PAL España"
+  },
+  {
+    "title": "Super Mario Galaxy",
+    "platform": "Nintendo Wii",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "Super Mario Galaxy 2",
+    "platform": "Nintendo Wii",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "New Super Mario Bros. Wii",
+    "platform": "Nintendo Wii",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "Super Smash Bros. Brawl",
+    "platform": "Nintendo Wii",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "HAL Laboratory",
+    "region": "PAL España"
+  },
+  {
+    "title": "Mario Kart Wii",
+    "platform": "Nintendo Wii",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "Donkey Kong Country Returns",
+    "platform": "Nintendo Wii",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Retro Studios",
+    "region": "PAL España"
+  },
+  {
+    "title": "Metroid Prime 3: Corruption",
+    "platform": "Nintendo Wii",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Retro Studios",
+    "region": "PAL España"
+  },
+  {
+    "title": "Wii Sports",
+    "platform": "Nintendo Wii",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "Wii Sports Resort",
+    "platform": "Nintendo Wii",
+    "category": "Games",
+    "publisher": "Nintendo",
+    "developer": "Nintendo EAD",
+    "region": "PAL España"
+  },
+  {
+    "title": "Halo: Combat Evolved",
+    "platform": "Microsoft Xbox",
+    "category": "Games",
+    "publisher": "Microsoft Studios",
+    "developer": "Bungie",
+    "region": "PAL España"
+  },
+  {
+    "title": "Halo 2",
+    "platform": "Microsoft Xbox",
+    "category": "Games",
+    "publisher": "Microsoft Studios",
+    "developer": "Bungie",
+    "region": "PAL España"
+  },
+  {
+    "title": "Fable",
+    "platform": "Microsoft Xbox",
+    "category": "Games",
+    "publisher": "Microsoft Studios",
+    "developer": "Lionhead Studios",
+    "region": "PAL España"
+  },
+  {
+    "title": "Forza Motorsport",
+    "platform": "Microsoft Xbox",
+    "category": "Games",
+    "publisher": "Microsoft Studios",
+    "developer": "Turn 10 Studios",
+    "region": "PAL España"
+  },
+  {
+    "title": "Halo 3",
+    "platform": "Microsoft Xbox 360",
+    "category": "Games",
+    "publisher": "Microsoft Studios",
+    "developer": "Bungie",
+    "region": "PAL España"
+  },
+  {
+    "title": "Halo: Reach",
+    "platform": "Microsoft Xbox 360",
+    "category": "Games",
+    "publisher": "Microsoft Studios",
+    "developer": "Bungie",
+    "region": "PAL España"
+  },
+  {
+    "title": "Gears of War",
+    "platform": "Microsoft Xbox 360",
+    "category": "Games",
+    "publisher": "Microsoft Studios",
+    "developer": "Epic Games",
+    "region": "PAL España"
+  },
+  {
+    "title": "Gears of War 2",
+    "platform": "Microsoft Xbox 360",
+    "category": "Games",
+    "publisher": "Microsoft Studios",
+    "developer": "Epic Games",
+    "region": "PAL España"
+  },
+  {
+    "title": "Forza Motorsport 3",
+    "platform": "Microsoft Xbox 360",
+    "category": "Games",
+    "publisher": "Microsoft Studios",
+    "developer": "Turn 10 Studios",
+    "region": "PAL España"
+  },
+  {
+    "title": "Fable II",
+    "platform": "Microsoft Xbox 360",
+    "category": "Games",
+    "publisher": "Microsoft Studios",
+    "developer": "Lionhead Studios",
+    "region": "PAL España"
+  }
+]

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - Game Collection</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="error-page fade-in">
+            <div class="card text-center">
+                <div class="error-content">
+            <!-- Error Icon -->
+            <div class="error-icon">
+                <% if (typeof status !== 'undefined' && status === 404) { %>
+                    <i class="fas fa-search"></i>
+                <% } else { %>
+                    <i class="fas fa-exclamation-triangle"></i>
+                <% } %>
+            </div>
+
+            <!-- Error Code -->
+            <% if (typeof status !== 'undefined') { %>
+                <h1 class="error-code"><%= status %></h1>
+            <% } %>
+
+            <!-- Error Message -->
+            <h2 class="error-title">
+                <% if (typeof status !== 'undefined' && status === 404) { %>
+                    Page Not Found
+                <% } else { %>
+                    Oops! Something went wrong
+                <% } %>
+            </h2>
+
+            <p class="error-message">
+                <%= message || 'We encountered an unexpected error while processing your request.' %>
+            </p>
+
+            <!-- Error Actions -->
+            <div class="error-actions">
+                <a href="/" class="btn btn-primary btn-lg">
+                    <i class="fas fa-home"></i>
+                    Go Home
+                </a>
+                <button onclick="history.back()" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-arrow-left"></i>
+                    Go Back
+                </button>
+                <button onclick="location.reload()" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-refresh"></i>
+                    Retry
+                </button>
+            </div>
+
+            <!-- Helpful Links -->
+            <div class="error-help">
+                <h3>What can you do?</h3>
+                <ul class="help-list">
+                    <li>
+                        <i class="fas fa-home"></i>
+                        <a href="/">Return to the dashboard</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-list"></i>
+                        <a href="/collection">View your collection</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-plus"></i>
+                        <a href="/add">Add a new item</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Technical Details (Development Mode) -->
+            <% if (typeof error !== 'undefined' && error.stack && process.env.NODE_ENV === 'development') { %>
+                <details class="error-details">
+                    <summary>Technical Details (Development Mode)</summary>
+                    <pre class="error-stack"><%= error.stack %></pre>
+                </details>
+            <% } %>
+        </div>
+    </div>
+
+    <!-- Fun Game Facts -->
+    <div class="card mt-4">
+        <div class="card-header">
+            <h3 class="card-title">
+                <i class="fas fa-gamepad"></i>
+                While you're here... Gaming Fact!
+            </h3>
+        </div>
+        <div class="fun-fact" id="funFact">
+            <i class="fas fa-spinner fa-spin"></i> Loading gaming fact...
+        </div>
+    </div>
+</div>
+
+<script>
+// Fun gaming facts to display while user is on error page
+const gamingFacts = [
+    "The first video game was 'Tennis for Two' created in 1958!",
+    "Nintendo was founded in 1889 as a playing card company.",
+    "The Legend of Zelda: Ocarina of Time was the first game to receive a perfect 40/40 score from Famitsu.",
+    "Super Mario Bros. was originally going to feature a different protagonist named 'Mr. Video'.",
+    "The Nintendo GameCube can actually play Game Boy games with the right adapter!",
+    "Metal Gear Solid was one of the first games to break the fourth wall extensively.",
+    "Fire Emblem: Path of Radiance is one of the rarest GameCube games, often selling for over €300.",
+    "The PlayStation was originally intended to be a Nintendo console!",
+    "Shigeru Miyamoto based The Legend of Zelda on his childhood experiences exploring caves.",
+    "Final Fantasy got its name because Square thought it would be their last game."
+];
+
+// Display a random gaming fact
+document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(() => {
+        const randomFact = gamingFacts[Math.floor(Math.random() * gamingFacts.length)];
+        document.getElementById('funFact').innerHTML = `
+            <i class="fas fa-lightbulb"></i>
+            ${randomFact}
+        `;
+    }, 1000);
+});
+
+// Add some interactivity to the error page
+document.querySelectorAll('.btn').forEach(btn => {
+    btn.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-2px) scale(1.05)';
+    });
+    
+    btn.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0) scale(1)';
+    });
+});
+
+// Console easter egg
+console.log(`
+🎮 Game Collection Manager Error Page
+
+Looks like something went wrong, but hey - at least you found the console!
+
+Fun commands you can try:
+- location.href = '/' (go home)
+- history.back() (go back)
+- location.reload() (retry)
+
+Happy gaming! 🕹️
+`);
+</script>
+
+<style>
+.error-page {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: var(--spacing-xl) var(--spacing-md);
+}
+
+.error-content {
+    padding: var(--spacing-2xl);
+}
+
+.error-icon {
+    font-size: 4rem;
+    color: var(--primary);
+    margin-bottom: var(--spacing-lg);
+    animation: pulse 2s infinite;
+}
+
+.error-code {
+    font-size: 5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--spacing-md);
+    line-height: 1;
+}
+
+.error-title {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-lg);
+    color: var(--text-primary);
+}
+
+.error-message {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-2xl);
+    line-height: 1.6;
+}
+
+.error-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    margin-bottom: var(--spacing-2xl);
+    flex-wrap: wrap;
+}
+
+.error-help {
+    margin-bottom: var(--spacing-xl);
+}
+
+.error-help h3 {
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.help-list {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.help-list li {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    border-radius: var(--border-radius-sm);
+    transition: background-color 0.2s ease;
+}
+
+.help-list li:hover {
+    background: var(--bg-secondary);
+}
+
+.help-list i {
+    color: var(--primary);
+    width: 20px;
+    text-align: center;
+}
+
+.error-details {
+    margin-top: var(--spacing-xl);
+    text-align: left;
+}
+
+.error-details summary {
+    cursor: pointer;
+    padding: var(--spacing-sm);
+    background: var(--bg-secondary);
+    border-radius: var(--border-radius-sm);
+    margin-bottom: var(--spacing-sm);
+}
+
+.error-stack {
+    background: var(--gray-900);
+    color: #00ff00;
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-sm);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    overflow-x: auto;
+    font-family: 'Courier New', monospace;
+}
+
+.fun-fact {
+    text-align: center;
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    padding: var(--spacing-lg);
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--primary);
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Responsive design */
+@media (max-width: 640px) {
+    .error-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .error-actions .btn {
+        width: 100%;
+        max-width: 250px;
+    }
+    
+    .error-code {
+        font-size: 3.5rem;
+    }
+    
+    .error-title {
+        font-size: 1.5rem;
+    }
+}
+</style>
+
+</body>
+</html>
