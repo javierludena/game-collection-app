@@ -218,5 +218,3 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE) for detai
 ---
 
 **Happy Gaming!** 🎮✨
-
-*Made with ❤️ for game collectors everywhere*
